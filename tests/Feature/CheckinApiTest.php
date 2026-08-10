@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\DatabaseEntry;
+use App\Models\NetcallLog;
 use App\Models\NetcallSession;
 use App\Models\User;
 
@@ -98,7 +99,7 @@ test('quick-checkin creates database entry and logs in one call', function () {
 
     expect(DatabaseEntry::where('callsign', 'DY3NEW')->exists())->toBeTrue();
     expect($session->checkins()->count())->toBe(1);
-    expect(\App\Models\NetcallLog::count())->toBe(1);
+    expect(NetcallLog::count())->toBe(1);
 });
 
 test('quick-checkin rejects duplicate callsign already in database', function () {
