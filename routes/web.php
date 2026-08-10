@@ -3,6 +3,7 @@
 use App\Http\Controllers\DatabaseEntryController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SessionController;
+use App\Http\Controllers\SessionExportController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -15,6 +16,8 @@ Route::middleware(['auth', 'approved'])->group(function () {
     Route::post('/sessions', [SessionController::class, 'store'])->name('sessions.store');
     Route::post('/sessions/{session}/end', [SessionController::class, 'end'])->name('sessions.end');
     Route::get('/sessions/{session}', [SessionController::class, 'show'])->name('sessions.show');
+    Route::get('/sessions/{session}/export', [SessionExportController::class, 'csv'])->name('sessions.export');
+    Route::get('/sessions/{session}/print', [SessionExportController::class, 'print'])->name('sessions.print');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
