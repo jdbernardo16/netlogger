@@ -32,8 +32,8 @@ class UserFactory extends Factory
             'password' => static::$password ??= Hash::make('password'),
             'location' => fake()->city(),
             'group_affiliation' => 'DX3ARS',
-            'role' => 'user',
-            'status' => 'pending',
+            'role' => User::ROLE_USER,
+            'status' => User::STATUS_PENDING,
             'remember_token' => Str::random(10),
         ];
     }
