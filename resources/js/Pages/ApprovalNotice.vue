@@ -10,12 +10,12 @@ const rejected = computed(() => status.value === 'rejected');
 
 <template>
     <GuestLayout>
-        <div class="rounded-lg bg-white p-8 text-center shadow-sm dark:bg-gray-800">
-            <div class="text-4xl">{{ rejected ? '🚫' : '⏳' }}</div>
-            <h2 class="mt-4 text-xl font-semibold text-gray-900 dark:text-gray-100">
+        <div class="text-center">
+            <div class="text-4xl" aria-hidden="true">{{ rejected ? '🚫' : '⏳' }}</div>
+            <h2 class="mt-4 text-xl font-semibold text-gray-900">
                 {{ rejected ? 'Registration Rejected' : 'Awaiting Approval' }}
             </h2>
-            <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">
+            <p class="mt-2 text-sm text-gray-600">
                 {{
                     rejected
                         ? 'Your registration was not approved. Contact the club administrator if you believe this is a mistake.'

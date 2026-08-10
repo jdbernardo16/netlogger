@@ -20,8 +20,15 @@ test('approved user reaches dashboard', function () {
     $this->actingAs($user)->get('/dashboard')->assertOk();
 });
 
+test('pending user is blocked from profile', function () {
+    $user = User::factory()->create(['status' => User::STATUS_PENDING]);
+
+    $this->actingAs($user)->get('/profile')->assertRedirect(route('approval.pending'));
+});
+
 test('approval notice route renders', function () {
     $user = User::factory()->create(['status' => User::STATUS_PENDING]);
 
-    $this->actingAs($user)->get(route('approval.pending'))->assertOk();
+    $this->actingAs($user)->get(route('approval.pending'))
+        ->assertInertia(fn ($page) => $page->component('ApprovalNotice'));
 });

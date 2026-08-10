@@ -18,11 +18,11 @@ Route::get('/dashboard', function () {
     return Inertia::render('Dashboard');
 })->middleware(['auth', 'approved'])->name('dashboard');
 
-Route::get('/approval', fn () => \Inertia\Inertia::render('ApprovalNotice'))
+Route::get('/approval', fn () => Inertia::render('ApprovalNotice'))
     ->middleware(['auth'])
     ->name('approval.pending');
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'approved'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
