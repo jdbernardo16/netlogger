@@ -26,9 +26,14 @@ class UserFactory extends Factory
     {
         return [
             'name' => fake()->name(),
+            'callsign' => strtoupper(fake()->bothify('D?#???')),
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
+            'location' => fake()->city(),
+            'group_affiliation' => 'DX3ARS',
+            'role' => 'user',
+            'status' => 'pending',
             'remember_token' => Str::random(10),
         ];
     }
