@@ -59,6 +59,30 @@ test('add to database and log creates entry plus checkin in one transaction', fu
     expect(NetcallLog::count())->toBe(1);
 });
 
+test('checkin without callsign throws', function () {
+    $session = NetcallSession::factory()->create();
+
+    expect(fn () => CheckinService::checkIn($session, null, []))
+        ->toThrow(\InvalidArgumentException::class);
+});
+
+test('add entry and checkin rolls back atomically on failure', function () {
+    $session = NetcallSession::factory()->create();
+    DatabaseEntry::factory()->create(['callsign' => 'DY3DUP']);
+
+    try {
+        CheckinService::addEntryAndCheckIn($session, [
+            'callsign' => 'dy3dup', 'name' => 'DUP', 'location' => 'X',
+        ]);
+    } catch (\Throwable $e) {
+        // expected: unique constraint violation on callsign
+    }
+
+    expect(DatabaseEntry::count())->toBe(1);
+    expect($session->checkins()->count())->toBe(0);
+    expect(NetcallLog::count())->toBe(0);
+});
+
 test('ended session rejects check-ins', function () {
     $session = NetcallSession::factory()->create(['ended_at' => now()]);
     $entry = DatabaseEntry::factory()->create();

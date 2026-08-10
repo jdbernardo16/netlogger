@@ -20,8 +20,14 @@ class CheckinService
             throw new RuntimeException('session has ended');
         }
 
+        $callsign = $entry?->callsign ?? strtoupper(trim((string) ($raw['callsign'] ?? '')));
+
+        if ($callsign === '') {
+            throw new \InvalidArgumentException('callsign is required');
+        }
+
         $data = [
-            'callsign' => $entry?->callsign ?? strtoupper($raw['callsign']),
+            'callsign' => $callsign,
             'name' => $entry?->name ?? ($raw['name'] ?? null),
             'location' => $entry?->location ?? ($raw['location'] ?? null),
             'group_affiliation' => $entry?->group_affiliation ?? ($raw['group_affiliation'] ?? null),
