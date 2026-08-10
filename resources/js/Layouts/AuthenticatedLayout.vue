@@ -1,6 +1,5 @@
 <script setup>
 import { ref } from 'vue';
-import ApplicationLogo from '@/Components/ApplicationLogo.vue';
 import Dropdown from '@/Components/Dropdown.vue';
 import DropdownLink from '@/Components/DropdownLink.vue';
 import NavLink from '@/Components/NavLink.vue';
@@ -23,8 +22,10 @@ const showingNavigationDropdown = ref(false);
                             <!-- Logo -->
                             <div class="flex shrink-0 items-center">
                                 <Link :href="route('dashboard')">
-                                    <ApplicationLogo
-                                        class="block h-9 w-auto fill-current text-gray-800"
+                                    <img
+                                        src="/images/dx3ars-logo.png"
+                                        alt="DX3ARS"
+                                        class="block h-9 w-9 rounded object-cover"
                                     />
                                 </Link>
                             </div>
@@ -37,7 +38,20 @@ const showingNavigationDropdown = ref(false);
                                     :href="route('dashboard')"
                                     :active="route().current('dashboard')"
                                 >
-                                    Dashboard
+                                    Sessions
+                                </NavLink>
+                                <NavLink
+                                    :href="route('database.index')"
+                                    :active="route().current('database.*')"
+                                >
+                                    Database
+                                </NavLink>
+                                <NavLink
+                                    v-if="$page.props.auth.user.role === 'admin'"
+                                    :href="route('admin.users.index')"
+                                    :active="route().current('admin.users.*')"
+                                >
+                                    Admin
                                 </NavLink>
                             </div>
                         </div>
@@ -144,7 +158,20 @@ const showingNavigationDropdown = ref(false);
                             :href="route('dashboard')"
                             :active="route().current('dashboard')"
                         >
-                            Dashboard
+                            Sessions
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink
+                            :href="route('database.index')"
+                            :active="route().current('database.*')"
+                        >
+                            Database
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink
+                            v-if="$page.props.auth.user.role === 'admin'"
+                            :href="route('admin.users.index')"
+                            :active="route().current('admin.users.*')"
+                        >
+                            Admin
                         </ResponsiveNavLink>
                     </div>
 
