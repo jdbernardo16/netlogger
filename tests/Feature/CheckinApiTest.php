@@ -127,6 +127,29 @@ test('quick-checkin rejects duplicate callsign already in database', function ()
     expect($session->checkins()->count())->toBe(0);
 });
 
+test('quick add to database only', function () {
+    $user = User::factory()->create(['status' => User::STATUS_APPROVED]);
+
+    $this->actingAs($user)
+        ->postJson('/api/database/quick', [
+            'callsign' => 'DY3DBONLY', 'name' => 'ONLY', 'location' => 'MARILAO',
+        ])
+        ->assertOk()
+        ->assertJson(['callsign' => 'DY3DBONLY']);
+
+    expect(DatabaseEntry::where('callsign', 'DY3DBONLY')->exists())->toBeTrue();
+});
+
+test('quick add to database rejects duplicate callsign', function () {
+    $user = User::factory()->create(['status' => User::STATUS_APPROVED]);
+    DatabaseEntry::factory()->create(['callsign' => 'DY3EOR']);
+
+    $this->actingAs($user)
+        ->postJson('/api/database/quick', ['callsign' => 'dy3eor'])
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors('callsign');
+});
+
 test('check-in rejected for ended session', function () {
     $user = User::factory()->create(['status' => User::STATUS_APPROVED]);
     $session = NetcallSession::factory()->create(['ended_at' => now()]);
