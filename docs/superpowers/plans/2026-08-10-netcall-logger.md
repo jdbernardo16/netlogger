@@ -778,14 +778,14 @@ class UserAdminController extends Controller
 
     public function approve(User $user): RedirectResponse
     {
-        $user->update(['status' => 'approved']);
+        $user->forceFill(['status' => User::STATUS_APPROVED])->save();
 
         return back();
     }
 
     public function reject(User $user): RedirectResponse
     {
-        $user->update(['status' => 'rejected']);
+        $user->forceFill(['status' => User::STATUS_REJECTED])->save();
 
         return back();
     }
@@ -794,7 +794,7 @@ class UserAdminController extends Controller
     {
         $request->validate(['role' => ['required', 'in:admin,user']]);
 
-        $user->update(['role' => $request->role]);
+        $user->forceFill(['role' => $request->role])->save();
 
         return back();
     }

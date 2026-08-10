@@ -8,6 +8,9 @@ import { Head, Link, useForm } from '@inertiajs/vue3';
 
 const form = useForm({
     name: '',
+    callsign: '',
+    location: '',
+    group_affiliation: '',
     email: '',
     password: '',
     password_confirmation: '',
@@ -39,6 +42,52 @@ const submit = () => {
                 />
 
                 <InputError class="mt-2" :message="form.errors.name" />
+            </div>
+
+            <div class="mt-4">
+                <InputLabel for="callsign" value="Callsign" />
+
+                <TextInput
+                    id="callsign"
+                    type="text"
+                    class="mt-1 block w-full uppercase"
+                    v-model="form.callsign"
+                    required
+                    autofocus
+                    autocomplete="callsign"
+                />
+
+                <InputError class="mt-2" :message="form.errors.callsign" />
+            </div>
+
+            <div class="mt-4">
+                <InputLabel for="location" value="Location" />
+
+                <TextInput
+                    id="location"
+                    type="text"
+                    class="mt-1 block w-full uppercase"
+                    v-model="form.location"
+                    required
+                    autocomplete="location"
+                />
+
+                <InputError class="mt-2" :message="form.errors.location" />
+            </div>
+
+            <div class="mt-4">
+                <InputLabel for="group_affiliation" value="Group Affiliation" />
+
+                <TextInput
+                    id="group_affiliation"
+                    type="text"
+                    class="mt-1 block w-full uppercase"
+                    v-model="form.group_affiliation"
+                    placeholder="DX3ARS"
+                    autocomplete="group_affiliation"
+                />
+
+                <InputError class="mt-2" :message="form.errors.group_affiliation" />
             </div>
 
             <div class="mt-4">
