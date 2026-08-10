@@ -3,7 +3,16 @@ import { onMounted } from 'vue';
 
 defineProps({ session: Object, checkins: Array });
 
-onMounted(() => setTimeout(() => window.print(), 300));
+onMounted(() => {
+    const printNow = () => window.print();
+    if (document.fonts?.ready) {
+        document.fonts.ready.then(printNow).catch(() => setTimeout(printNow, 300));
+    } else {
+        setTimeout(printNow, 300);
+    }
+});
+
+window.addEventListener('afterprint', () => window.close());
 </script>
 
 <template>
@@ -27,7 +36,7 @@ onMounted(() => setTimeout(() => window.print(), 300));
                 </tr>
             </thead>
             <tbody>
-                <tr v-for="(checkin, i) in checkins" :key="i" class="border-b border-gray-300">
+                <tr v-for="checkin in checkins" :key="checkin.id" class="border-b border-gray-300">
                     <td class="py-2 pr-2">{{ checkin.acknowledged ? '✓' : '' }}</td>
                     <td class="py-2 pr-2 font-mono">{{ checkin.callsign }}</td>
                     <td class="py-2 pr-2">{{ checkin.name }}</td>
@@ -43,5 +52,6 @@ onMounted(() => setTimeout(() => window.print(), 300));
 <style>
 @media print {
     body { margin: 0; }
+    tr { break-inside: avoid; }
 }
 </style>

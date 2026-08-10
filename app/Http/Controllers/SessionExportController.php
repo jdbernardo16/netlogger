@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Checkin;
 use App\Models\NetcallSession;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -16,17 +17,20 @@ class SessionExportController extends Controller
         return response()->streamDownload(function () use ($session) {
             $out = fopen('php://output', 'w');
             fwrite($out, "\xEF\xBB\xBF"); // UTF-8 BOM for Excel
-            fputcsv($out, ['CALLSIGN', 'NAME', 'LOCATION', 'GROUP AFFILIATION', 'ACKNOWLEDGED', 'TIME']);
+
+            $sanitize = fn ($v) => is_string($v) && preg_match('/^[=+\-@\t\r]/', $v) ? "'" . $v : $v;
+
+            fputcsv($out, ['CALLSIGN', 'NAME', 'LOCATION', 'GROUP AFFILIATION', 'ACKNOWLEDGED', 'TIME'], ',', '"', '\\', "\r\n");
 
             foreach ($session->checkins()->orderBy('checked_in_at')->cursor() as $checkin) {
                 fputcsv($out, [
-                    $checkin->callsign,
-                    $checkin->name,
-                    $checkin->location,
-                    $checkin->group_affiliation,
+                    $sanitize($checkin->callsign),
+                    $sanitize($checkin->name),
+                    $sanitize($checkin->location),
+                    $sanitize($checkin->group_affiliation),
                     $checkin->acknowledged ? 'Y' : '',
                     $checkin->checked_in_at?->format('H:i'),
-                ]);
+                ], ',', '"', '\\', "\r\n");
             }
 
             fclose($out);
@@ -46,7 +50,8 @@ class SessionExportController extends Controller
             'checkins' => $session->checkins()
                 ->orderBy('checked_in_at')
                 ->get()
-                ->map(fn ($checkin) => [
+                ->map(fn (Checkin $checkin) => [
+                    'id' => $checkin->id,
                     'callsign' => $checkin->callsign,
                     'name' => $checkin->name,
                     'location' => $checkin->location,
