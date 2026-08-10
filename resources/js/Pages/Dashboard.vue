@@ -2,16 +2,24 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import PrimaryButton from '@/Components/PrimaryButton.vue';
 import { Link, useForm } from '@inertiajs/vue3';
-import { ref } from 'vue';
+import { onBeforeUnmount, onMounted, ref } from 'vue';
 
 defineProps({ sessions: Array });
 
 const showModal = ref(false);
 const form = useForm({
+    // keep in sync with NetcallSession::DEFAULT_*
     name: 'DX3ARS NET',
     frequency: '145.620',
     notes: '',
 });
+
+const onKeydown = (e) => {
+    if (e.key === 'Escape' && showModal.value) showModal.value = false;
+};
+
+onMounted(() => document.addEventListener('keydown', onKeydown));
+onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown));
 
 const submit = () => {
     form.post('/sessions', {
@@ -75,7 +83,7 @@ const submit = () => {
         </div>
 
         <!-- Start Netcall modal -->
-        <div v-if="showModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" @click.self="showModal = false">
+        <div v-if="showModal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" @click.self="showModal = false">
             <div class="w-full max-w-md rounded-lg bg-white p-6 shadow-xl dark:bg-gray-800">
                 <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Start Netcall</h3>
                 <form @submit.prevent="submit" class="mt-4 space-y-4">

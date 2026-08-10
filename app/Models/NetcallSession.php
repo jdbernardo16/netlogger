@@ -11,6 +11,10 @@ class NetcallSession extends Model
 {
     use HasFactory;
 
+    public const DEFAULT_NAME = 'DX3ARS NET';
+
+    public const DEFAULT_FREQUENCY = '145.620';
+
     protected $table = 'netcall_sessions';
 
     protected $fillable = [

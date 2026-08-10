@@ -27,4 +27,9 @@ class NetcallLog extends Model
     {
         return $this->belongsTo(NetcallSession::class, 'session_id');
     }
+
+    public function databaseEntry(): BelongsTo
+    {
+        return $this->belongsTo(DatabaseEntry::class);
+    }
 }

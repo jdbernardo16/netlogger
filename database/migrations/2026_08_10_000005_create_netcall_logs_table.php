@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('location')->nullable();
             $table->string('group_affiliation')->nullable();
             $table->boolean('acknowledged')->default(false);
-            $table->timestamp('checked_in_at');
+            $table->timestamp('checked_in_at')->useCurrent();
             $table->timestamps();
 
             $table->index('callsign');

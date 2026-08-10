@@ -77,7 +77,9 @@ class SessionController extends Controller
 
     public function end(NetcallSession $session): RedirectResponse
     {
-        $session->update(['ended_at' => now()]);
+        if ($session->ended_at === null) {
+            $session->update(['ended_at' => now()]);
+        }
 
         return back();
     }
