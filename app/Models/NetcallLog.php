@@ -11,7 +11,7 @@ class NetcallLog extends Model
     use HasFactory;
 
     protected $fillable = [
-        'session_id', 'database_entry_id', 'callsign', 'name',
+        'session_id', 'database_entry_id', 'checkin_id', 'callsign', 'name',
         'location', 'group_affiliation', 'acknowledged', 'checked_in_at',
     ];
 

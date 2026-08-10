@@ -10,6 +10,7 @@ use App\Models\NetcallSession;
 use App\Services\CheckinService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use InvalidArgumentException;
 use RuntimeException;
 
 class SessionCheckinController extends Controller
@@ -52,7 +53,7 @@ class SessionCheckinController extends Controller
 
         try {
             $checkin = CheckinService::checkIn($session, $entry, $validated);
-        } catch (RuntimeException $e) {
+        } catch (RuntimeException|InvalidArgumentException $e) {
             return response()->json(['session_ended' => true, 'message' => $e->getMessage()], 422);
         }
 
@@ -74,11 +75,7 @@ class SessionCheckinController extends Controller
 
         $checkin->update(['acknowledged' => $validated['acknowledged']]);
 
-        $log = NetcallLog::where('session_id', $checkin->session_id)
-            ->where('callsign', $checkin->callsign)
-            ->where('checked_in_at', $checkin->checked_in_at)
-            ->latest('id')
-            ->first();
+        $log = NetcallLog::where('checkin_id', $checkin->id)->first();
         if ($log) {
             $log->update(['acknowledged' => $validated['acknowledged']]);
         }
@@ -115,6 +112,7 @@ class SessionCheckinController extends Controller
             'group_affiliation' => $checkin->group_affiliation,
             'acknowledged' => $checkin->acknowledged,
             'checked_in_at' => $checkin->checked_in_at->format('H:i'),
+            'duplicate' => false,
         ]);
     }
 }

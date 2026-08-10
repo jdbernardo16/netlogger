@@ -45,6 +45,7 @@ class CheckinService
                 ...$data,
                 'session_id' => $session->id,
                 'database_entry_id' => $entry?->id,
+                'checkin_id' => $checkin->id,
                 'checked_in_at' => $checkin->checked_in_at,
             ]);
 

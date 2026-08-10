@@ -17,10 +17,12 @@ class StationSearchController extends Controller
             return response()->json([]);
         }
 
+        $like = str_replace(['%', '_'], ['\\%', '\\_'], $q);
+
         $stations = DatabaseEntry::query()
-            ->where(function ($query) use ($q) {
-                $query->where('callsign', 'like', "%{$q}%")
-                    ->orWhere('name', 'like', "%{$q}%");
+            ->where(function ($query) use ($like) {
+                $query->where('callsign', 'like', "%{$like}%")
+                    ->orWhere('name', 'like', "%{$like}%");
             })
             ->orderByRaw('CASE WHEN callsign LIKE ? THEN 0 ELSE 1 END', ["{$q}%"])
             ->orderBy('callsign')

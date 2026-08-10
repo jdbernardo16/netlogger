@@ -4,6 +4,7 @@ use App\Models\DatabaseEntry;
 use App\Models\NetcallLog;
 use App\Models\NetcallSession;
 use App\Models\User;
+use App\Services\CheckinService;
 
 test('search returns matching stations', function () {
     $user = User::factory()->create(['status' => User::STATUS_APPROVED]);
@@ -123,4 +124,32 @@ test('check-in rejected for ended session', function () {
         ->postJson("/api/sessions/{$session->id}/checkins", ['callsign' => 'DY3EOR'])
         ->assertUnprocessable()
         ->assertJson(['session_ended' => true]);
+});
+
+test('acknowledge syncs the correct netcall log row', function () {
+    $user = User::factory()->create(['status' => User::STATUS_APPROVED]);
+    $session = NetcallSession::factory()->create();
+    $entry = DatabaseEntry::factory()->create(['callsign' => 'DY3EOR']);
+
+    // two same-second checkins of the same callsign (force path)
+    $first = CheckinService::checkIn($session, $entry);
+    $second = CheckinService::checkIn($session, $entry);
+
+    $this->actingAs($user)
+        ->patchJson("/api/checkins/{$first->id}/acknowledge", ['acknowledged' => true])
+        ->assertOk();
+
+    expect($first->fresh()->acknowledged)->toBeTrue();
+    expect($second->fresh()->acknowledged)->toBeFalse();
+    expect(NetcallLog::where('checkin_id', $first->id)->first()->acknowledged)->toBeTrue();
+    expect(NetcallLog::where('checkin_id', $second->id)->first()->acknowledged)->toBeFalse();
+});
+
+test('non-approved user cannot use checkin api', function () {
+    $user = User::factory()->create(['status' => User::STATUS_PENDING]);
+    $session = NetcallSession::factory()->create();
+
+    $this->actingAs($user)
+        ->postJson("/api/sessions/{$session->id}/checkins", ['callsign' => 'DY3EOR'])
+        ->assertForbidden();
 });
