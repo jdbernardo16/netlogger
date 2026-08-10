@@ -17,6 +17,17 @@ test('search returns matching stations', function () {
         ->assertJsonFragment(['callsign' => 'DY3EOR']);
 });
 
+test('search treats percent as a literal character', function () {
+    $user = User::factory()->create(['status' => User::STATUS_APPROVED]);
+    DatabaseEntry::factory()->create(['callsign' => 'AB%CD']);
+
+    $this->actingAs($user)
+        ->getJson('/api/stations/search?q=AB%25CD')
+        ->assertOk()
+        ->assertJsonCount(1)
+        ->assertJsonFragment(['callsign' => 'AB%CD']);
+});
+
 test('check-in endpoint logs a known callsign', function () {
     $user = User::factory()->create(['status' => User::STATUS_APPROVED]);
     $session = NetcallSession::factory()->create();

@@ -21,6 +21,9 @@ class SessionCheckinController extends Controller
             return response()->json(['session_ended' => true, 'message' => 'This session has ended.'], 422);
         }
 
+        // Normalize BEFORE validation (whitespace-only callsign must fail 'required', not post-trim)
+        $request->merge(['callsign' => strtoupper(trim($request->string('callsign')->toString()))]);
+
         $validated = $request->validate([
             'callsign' => ['required', 'string', 'max:16'],
             'name' => ['nullable', 'string', 'max:255'],
@@ -29,7 +32,7 @@ class SessionCheckinController extends Controller
             'force' => ['sometimes', 'boolean'],
         ]);
 
-        $callsign = strtoupper(trim($validated['callsign']));
+        $callsign = $validated['callsign'];
         $entry = DatabaseEntry::where('callsign', $callsign)->first();
 
         if (! $entry && ! $request->boolean('force')) {

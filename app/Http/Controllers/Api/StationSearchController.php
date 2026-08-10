@@ -21,8 +21,8 @@ class StationSearchController extends Controller
 
         $stations = DatabaseEntry::query()
             ->where(function ($query) use ($like) {
-                $query->where('callsign', 'like', "%{$like}%")
-                    ->orWhere('name', 'like', "%{$like}%");
+                $query->whereRaw('callsign LIKE ? ESCAPE ?', ["%{$like}%", '\\'])
+                    ->orWhereRaw('name LIKE ? ESCAPE ?', ["%{$like}%", '\\']);
             })
             ->orderByRaw('CASE WHEN callsign LIKE ? THEN 0 ELSE 1 END', ["{$q}%"])
             ->orderBy('callsign')
