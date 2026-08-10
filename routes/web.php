@@ -26,6 +26,13 @@ Route::middleware(['auth', 'approved'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    Route::get('/database', [\App\Http\Controllers\DatabaseEntryController::class, 'index'])->name('database.index');
+    Route::middleware('admin')->group(function () {
+        Route::post('/database', [\App\Http\Controllers\DatabaseEntryController::class, 'store'])->name('database.store');
+        Route::patch('/database/{entry}', [\App\Http\Controllers\DatabaseEntryController::class, 'update'])->name('database.update');
+        Route::delete('/database/{entry}', [\App\Http\Controllers\DatabaseEntryController::class, 'destroy'])->name('database.destroy');
+    });
 });
 
 Route::middleware(['auth', 'approved', 'admin'])->prefix('admin')->name('admin.')->group(function () {
