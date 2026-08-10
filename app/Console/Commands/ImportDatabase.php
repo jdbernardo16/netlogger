@@ -23,13 +23,23 @@ class ImportDatabase extends Command
         }
 
         $lines = array_filter(array_map('trim', explode("\n", Storage::disk('local')->get($path))));
-        $header = str_getcsv(array_shift($lines));
+        $first = array_shift($lines);
+        $header = str_getcsv(ltrim($first, "\xEF\xBB\xBF"));
 
         $created = 0;
         $updated = 0;
         foreach ($lines as $line) {
             $row = str_getcsv($line);
+
+            if (count($row) > count($header)) {
+                continue;
+            }
+
             $data = array_combine($header, array_pad($row, count($header), null));
+
+            if ($data === false || empty(trim((string) ($data['CALLSIGN'] ?? '')))) {
+                continue;
+            }
 
             $entry = DatabaseEntry::updateOrCreate(
                 ['callsign' => strtoupper(trim((string) $data['CALLSIGN']))],
