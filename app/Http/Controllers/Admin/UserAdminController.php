@@ -39,8 +39,12 @@ class UserAdminController extends Controller
         return back();
     }
 
-    public function reject(User $user): RedirectResponse
+    public function reject(Request $request, User $user): RedirectResponse
     {
+        if ($user->is($request->user())) {
+            abort(403);
+        }
+
         $user->forceFill(['status' => User::STATUS_REJECTED])->save();
 
         return back();
@@ -49,6 +53,14 @@ class UserAdminController extends Controller
     public function updateRole(Request $request, User $user): RedirectResponse
     {
         $request->validate(['role' => ['required', 'in:admin,user']]);
+
+        if ($user->is($request->user())) {
+            abort(403);
+        }
+
+        if ($user->isAdmin() && User::where('role', User::ROLE_ADMIN)->count() === 1) {
+            abort(403);
+        }
 
         $user->forceFill(['role' => $request->role])->save();
 

@@ -1,9 +1,11 @@
 <script setup>
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import PrimaryButton from '@/Components/PrimaryButton.vue';
-import { Head, router } from '@inertiajs/vue3';
+import { Head, router, usePage } from '@inertiajs/vue3';
 
 defineProps({ users: Array });
+
+const currentUserId = usePage().props.auth.user.id;
 
 const badge = (status) =>
     ({
@@ -29,17 +31,21 @@ const toggleRole = (user) =>
                     <table class="min-w-full divide-y divide-gray-200 text-sm dark:divide-gray-700">
                         <thead class="bg-gray-50 dark:bg-gray-700">
                             <tr>
-                                <th class="px-4 py-3 text-left">Name</th>
-                                <th class="px-4 py-3 text-left">Callsign</th>
-                                <th class="px-4 py-3 text-left">Email</th>
-                                <th class="px-4 py-3 text-left">Location</th>
-                                <th class="px-4 py-3 text-left">Group</th>
-                                <th class="px-4 py-3 text-left">Role</th>
-                                <th class="px-4 py-3 text-left">Status</th>
-                                <th class="px-4 py-3 text-left">Actions</th>
+                                <th scope="col" class="px-4 py-3 text-left">Name</th>
+                                <th scope="col" class="px-4 py-3 text-left">Callsign</th>
+                                <th scope="col" class="px-4 py-3 text-left">Email</th>
+                                <th scope="col" class="px-4 py-3 text-left">Location</th>
+                                <th scope="col" class="px-4 py-3 text-left">Group</th>
+                                <th scope="col" class="px-4 py-3 text-left">Role</th>
+                                <th scope="col" class="px-4 py-3 text-left">Status</th>
+                                <th scope="col" class="px-4 py-3 text-left">Joined</th>
+                                <th scope="col" class="px-4 py-3 text-left">Actions</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                            <tr v-if="users.length === 0">
+                                <td colspan="9" class="px-4 py-8 text-center text-gray-500">No users found.</td>
+                            </tr>
                             <tr v-for="user in users" :key="user.id">
                                 <td class="px-4 py-3">{{ user.name }}</td>
                                 <td class="px-4 py-3 font-mono font-semibold">{{ user.callsign }}</td>
@@ -48,21 +54,25 @@ const toggleRole = (user) =>
                                 <td class="px-4 py-3">{{ user.group_affiliation }}</td>
                                 <td class="px-4 py-3">
                                     <button
+                                        v-if="user.id !== currentUserId"
+                                        type="button"
                                         @click="toggleRole(user)"
                                         class="rounded bg-gray-100 px-2 py-1 text-xs hover:bg-gray-200 dark:bg-gray-600 dark:hover:bg-gray-500"
                                     >
                                         {{ user.role }}
                                     </button>
+                                    <span v-else>{{ user.role }}</span>
                                 </td>
                                 <td class="px-4 py-3">
                                     <span class="rounded-full px-2 py-1 text-xs font-medium" :class="badge(user.status)">
                                         {{ user.status }}
                                     </span>
                                 </td>
+                                <td class="px-4 py-3">{{ user.created_at }}</td>
                                 <td class="px-4 py-3">
                                     <template v-if="user.status === 'pending'">
                                         <PrimaryButton class="mr-2 !bg-green-600" @click="approve(user.id)">Approve</PrimaryButton>
-                                        <button @click="reject(user.id)" class="rounded bg-danger px-3 py-2 text-xs text-white hover:bg-danger/90">Reject</button>
+                                        <button type="button" @click="reject(user.id)" class="rounded bg-danger px-3 py-2 text-xs text-white hover:bg-danger/90">Reject</button>
                                     </template>
                                 </td>
                             </tr>
