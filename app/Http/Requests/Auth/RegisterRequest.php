@@ -12,6 +12,13 @@ class RegisterRequest extends FormRequest
         return true;
     }
 
+    protected function prepareForValidation(): void
+    {
+        $this->merge([
+            'callsign' => strtoupper(trim($this->callsign ?? '')),
+        ]);
+    }
+
     public function rules(): array
     {
         return [

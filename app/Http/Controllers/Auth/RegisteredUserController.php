@@ -26,14 +26,7 @@ class RegisteredUserController extends Controller
      */
     public function store(RegisterRequest $request): RedirectResponse
     {
-        $user = User::create([
-            'name' => $request->name,
-            'callsign' => strtoupper($request->callsign),
-            'location' => $request->location,
-            'group_affiliation' => $request->group_affiliation,
-            'email' => $request->email,
-            'password' => $request->password,
-        ]);
+        $user = User::create($request->validated());
 
         event(new Registered($user));
 
