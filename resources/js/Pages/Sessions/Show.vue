@@ -24,37 +24,82 @@ const searchQuery = ref('');
 const searchResults = ref([]);
 const selected = ref(null);
 const focused = ref(false);
+const highlightIndex = ref(-1);
 const error = ref('');
 const showQuickAdd = ref(false);
 const quickForm = ref({ callsign: '', name: '', location: '', group_affiliation: '' });
 const quickBusy = ref(false);
 const checkingIn = ref(false);
+const ending = ref(false);
 
 const checkins = ref([...props.checkins]);
 watch(() => props.checkins, (value) => { checkins.value = value; });
 
 let debounceTimer = null;
+let searchSeq = 0;
 const onSearch = () => {
     clearTimeout(debounceTimer);
     debounceTimer = setTimeout(async () => {
         const q = searchQuery.value.trim();
         if (q.length < 2) {
             searchResults.value = [];
+            highlightIndex.value = -1;
             return;
         }
+        const seq = ++searchSeq;
         try {
             const { data } = await axios.get('/api/stations/search', { params: { q } });
+            if (seq !== searchSeq) return;
             searchResults.value = data;
+            highlightIndex.value = -1;
         } catch {
-            searchResults.value = [];
+            if (seq === searchSeq) searchResults.value = [];
         }
     }, 300);
+};
+
+let blurTimer = null;
+const onFocus = () => {
+    clearTimeout(blurTimer);
+    focused.value = true;
+};
+const onBlur = () => {
+    blurTimer = setTimeout(() => {
+        focused.value = false;
+        highlightIndex.value = -1;
+    }, 150);
+};
+
+const onKeydown = (e) => {
+    if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (searchResults.value.length > 0) {
+            highlightIndex.value = (highlightIndex.value + 1) % searchResults.value.length;
+        }
+    } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (searchResults.value.length > 0) {
+            highlightIndex.value = (highlightIndex.value - 1 + searchResults.value.length) % searchResults.value.length;
+        }
+    } else if (e.key === 'Enter') {
+        e.preventDefault();
+        const station = highlightIndex.value >= 0
+            ? searchResults.value[highlightIndex.value]
+            : searchResults.value[0];
+        if (station) selectStation(station);
+        else logCheckin();
+    } else if (e.key === 'Escape') {
+        searchResults.value = [];
+        highlightIndex.value = -1;
+        focused.value = false;
+    }
 };
 
 const selectStation = (station) => {
     selected.value = station;
     searchQuery.value = station.callsign;
     searchResults.value = [];
+    highlightIndex.value = -1;
     focused.value = false;
     error.value = '';
 };
@@ -63,12 +108,13 @@ const clearSelection = () => {
     selected.value = null;
     searchQuery.value = '';
     searchResults.value = [];
+    highlightIndex.value = -1;
     showQuickAdd.value = false;
     quickForm.value = { callsign: '', name: '', location: '', group_affiliation: '' };
     error.value = '';
 };
 
-const logCheckin = async (force = false) => {
+const logCheckin = async () => {
     error.value = '';
     const callsign = (selected.value?.callsign ?? searchQuery.value).trim().toUpperCase();
     if (!callsign) {
@@ -78,27 +124,33 @@ const logCheckin = async (force = false) => {
 
     checkingIn.value = true;
     try {
-        const { data } = await axios.post(`/api/sessions/${props.session.id}/checkins`, { callsign, force });
+        let force = false;
+        while (true) {
+            try {
+                const { data } = await axios.post(`/api/sessions/${props.session.id}/checkins`, { callsign, force });
 
-        if (data.duplicate) {
-            if (window.confirm(data.message)) {
-                return logCheckin(true);
+                if (data.duplicate && window.confirm(data.message)) {
+                    force = true;
+                    continue;
+                }
+
+                clearSelection();
+                router.reload({ only: ['checkins'] });
+                return;
+            } catch (e) {
+                const response = e.response?.data;
+                if (response?.not_found) {
+                    showQuickAdd.value = true;
+                    quickForm.value = { callsign, name: '', location: '', group_affiliation: '' };
+                    error.value = response.message;
+                    return;
+                }
+                error.value = response?.message ?? 'Failed to log check-in.';
+                if (response?.session_ended) {
+                    router.reload({ only: ['checkins', 'is_live'] });
+                }
+                return;
             }
-            return;
-        }
-
-        clearSelection();
-        router.reload({ only: ['checkins'] });
-    } catch (e) {
-        const response = e.response?.data;
-        if (response?.not_found) {
-            showQuickAdd.value = true;
-            quickForm.value = { callsign, name: '', location: '', group_affiliation: '' };
-            return;
-        }
-        error.value = response?.message ?? 'Failed to log check-in.';
-        if (response?.session_ended) {
-            router.reload({ only: ['checkins', 'is_live'] });
         }
     } finally {
         checkingIn.value = false;
@@ -124,9 +176,10 @@ const submitQuickAdd = async (logToo) => {
         }
         router.reload({ only: ['checkins'] });
     } catch (e) {
-        error.value = e.response?.data?.message
-            ?? Object.values(e.response?.data?.errors ?? {}).flat().join(', ')
-            ?? 'Failed to add station.';
+        const data = e.response?.data;
+        error.value = Object.values(data?.errors ?? {}).flat().join(', ')
+            || data?.message
+            || 'Failed to add station.';
     } finally {
         quickBusy.value = false;
     }
@@ -145,8 +198,13 @@ const toggleAck = async (checkin, value) => {
 };
 
 const endSession = () => {
+    if (ending.value) return;
     if (window.confirm(`End netcall "${props.session.name}"?`)) {
-        router.post(`/sessions/${props.session.id}/end`);
+        ending.value = true;
+        router.post(`/sessions/${props.session.id}/end`, {}, {
+            preserveScroll: true,
+            onFinish: () => { ending.value = false; },
+        });
     }
 };
 
@@ -166,7 +224,11 @@ const startPolling = () => {
 
 onMounted(startPolling);
 watch(() => props.is_live, (live) => (live ? startPolling() : stopPolling()));
-onBeforeUnmount(stopPolling);
+onBeforeUnmount(() => {
+    stopPolling();
+    clearTimeout(debounceTimer);
+    clearTimeout(blurTimer);
+});
 </script>
 
 <template>
@@ -195,7 +257,7 @@ onBeforeUnmount(stopPolling);
                             LIVE
                         </Badge>
                         <Badge v-else variant="secondary">ENDED</Badge>
-                        <Button v-if="is_live" variant="destructive" @click="endSession">END NETCALL</Button>
+                        <Button v-if="is_live" variant="destructive" :disabled="ending" @click="endSession">END NETCALL</Button>
                     </div>
                 </header>
 
@@ -214,18 +276,22 @@ onBeforeUnmount(stopPolling);
                                     autocomplete="off"
                                     class="h-10 font-mono text-base uppercase"
                                     @input="onSearch"
-                                    @focus="focused = true"
-                                    @blur="setTimeout(() => { focused = false; }, 150)"
+                                    @focus="onFocus"
+                                    @blur="onBlur"
+                                    @keydown="onKeydown"
                                 />
                                 <div
                                     v-if="focused && searchResults.length > 0"
                                     class="absolute z-20 mt-1 w-full overflow-hidden rounded-lg border border-border bg-card shadow-lg"
                                 >
                                     <button
-                                        v-for="station in searchResults"
+                                        v-for="(station, index) in searchResults"
                                         :key="station.id"
                                         type="button"
-                                        class="flex w-full items-center justify-between gap-2 border-b border-border px-3 py-2 text-left last:border-b-0 hover:bg-muted"
+                                        :class="[
+                                            'flex w-full items-center justify-between gap-2 border-b border-border px-3 py-2 text-left last:border-b-0 hover:bg-muted',
+                                            index === highlightIndex ? 'bg-muted' : '',
+                                        ]"
                                         @mousedown.prevent="selectStation(station)"
                                     >
                                         <span class="font-mono text-sm font-semibold text-brand">{{ station.callsign }}</span>
@@ -274,8 +340,8 @@ onBeforeUnmount(stopPolling);
                                         <Input id="quick-group" v-model="quickForm.group_affiliation" class="h-9" />
                                     </div>
                                     <div class="flex flex-wrap gap-2 pt-1">
-                                        <Button :disabled="quickBusy" @click="submitQuickAdd(true)">Add to DB + Log</Button>
-                                        <Button variant="secondary" :disabled="quickBusy" @click="submitQuickAdd(false)">Add to DB only</Button>
+                                        <Button :disabled="quickBusy || !is_live" @click="submitQuickAdd(true)">Add to DB + Log</Button>
+                                        <Button variant="secondary" :disabled="quickBusy || !is_live" @click="submitQuickAdd(false)">Add to DB only</Button>
                                     </div>
                                 </div>
                             </div>
@@ -324,6 +390,7 @@ onBeforeUnmount(stopPolling);
                                         <TableCell>
                                             <Checkbox
                                                 :model-value="checkin.acknowledged"
+                                                :aria-label="`Acknowledge ${checkin.callsign}`"
                                                 :disabled="!is_live"
                                                 @update:model-value="toggleAck(checkin, $event)"
                                             />

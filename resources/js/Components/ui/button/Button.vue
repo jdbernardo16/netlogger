@@ -6,6 +6,7 @@ import { buttonVariants } from ".";
 const props = defineProps({
   variant: { type: null, required: false },
   size: { type: null, required: false },
+  type: { type: String, required: false, default: "button" },
   class: {
     type: [Boolean, null, String, Object, Array],
     required: false,
@@ -21,6 +22,7 @@ const props = defineProps({
     data-slot="button"
     :data-variant="variant"
     :data-size="size"
+    :type="type"
     :as="as"
     :as-child="asChild"
     :class="cn(buttonVariants({ variant, size }), props.class)"
