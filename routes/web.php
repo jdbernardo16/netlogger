@@ -16,7 +16,7 @@ Route::get('/', function () {
 
 Route::get('/dashboard', function () {
     return Inertia::render('Dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+})->middleware(['auth', 'approved'])->name('dashboard');
 
 Route::get('/approval', fn () => \Inertia\Inertia::render('ApprovalNotice'))
     ->middleware(['auth'])
