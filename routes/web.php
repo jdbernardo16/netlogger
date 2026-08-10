@@ -1,28 +1,19 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
-use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
-
-Route::get('/', function () {
-    return Inertia::render('Welcome', [
-        'canLogin' => Route::has('login'),
-        'canRegister' => Route::has('register'),
-        'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION,
-    ]);
-});
-
-Route::get('/dashboard', function () {
-    return Inertia::render('Dashboard');
-})->middleware(['auth', 'approved'])->name('dashboard');
 
 Route::get('/approval', fn () => Inertia::render('ApprovalNotice'))
     ->middleware(['auth'])
     ->name('approval.pending');
 
 Route::middleware(['auth', 'approved'])->group(function () {
+    Route::get('/', [\App\Http\Controllers\SessionController::class, 'index'])->name('dashboard');
+    Route::post('/sessions', [\App\Http\Controllers\SessionController::class, 'store'])->name('sessions.store');
+    Route::post('/sessions/{session}/end', [\App\Http\Controllers\SessionController::class, 'end'])->name('sessions.end');
+    Route::get('/sessions/{session}', [\App\Http\Controllers\SessionController::class, 'show'])->name('sessions.show');
+
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
