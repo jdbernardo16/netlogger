@@ -22,11 +22,12 @@ class DatabaseEntry extends Model
     public function scopeSearch($query, ?string $q)
     {
         if ($q) {
-            $query->where(function ($query) use ($q) {
-                $query->where('callsign', 'like', "%{$q}%")
-                    ->orWhere('name', 'like', "%{$q}%")
-                    ->orWhere('location', 'like', "%{$q}%")
-                    ->orWhere('group_affiliation', 'like', "%{$q}%");
+            $escaped = addcslashes($q, '\\%_');
+            $query->where(function ($query) use ($escaped) {
+                $query->where('callsign', 'like', "%{$escaped}%")
+                    ->orWhere('name', 'like', "%{$escaped}%")
+                    ->orWhere('location', 'like', "%{$escaped}%")
+                    ->orWhere('group_affiliation', 'like', "%{$escaped}%");
             });
         }
 

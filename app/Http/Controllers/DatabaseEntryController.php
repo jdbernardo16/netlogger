@@ -23,6 +23,8 @@ class DatabaseEntryController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
+        $request->merge(['callsign' => strtoupper(trim($request->string('callsign')->toString()))]);
+
         $validated = $request->validate([
             'callsign' => ['required', 'string', 'max:16', 'unique:database_entries,callsign'],
             'name' => ['nullable', 'string', 'max:255'],
@@ -32,7 +34,6 @@ class DatabaseEntryController extends Controller
 
         DatabaseEntry::create([
             ...$validated,
-            'callsign' => strtoupper($validated['callsign']),
             'created_by' => $request->user()->id,
         ]);
 
@@ -41,6 +42,8 @@ class DatabaseEntryController extends Controller
 
     public function update(Request $request, DatabaseEntry $entry): RedirectResponse
     {
+        $request->merge(['callsign' => strtoupper(trim($request->string('callsign')->toString()))]);
+
         $validated = $request->validate([
             'callsign' => ['required', 'string', 'max:16', 'unique:database_entries,callsign,' . $entry->id],
             'name' => ['nullable', 'string', 'max:255'],
@@ -48,10 +51,7 @@ class DatabaseEntryController extends Controller
             'group_affiliation' => ['nullable', 'string', 'max:255'],
         ]);
 
-        $entry->update([
-            ...$validated,
-            'callsign' => strtoupper($validated['callsign']),
-        ]);
+        $entry->update($validated);
 
         return back();
     }

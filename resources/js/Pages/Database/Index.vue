@@ -38,11 +38,14 @@ const openEdit = (entry) => {
 
 const submit = () => {
     if (editing.value) {
-        form.patch(`/database/${editing.value}`);
+        form.patch(`/database/${editing.value}`, {
+            onSuccess: () => { showForm.value = false; },
+        });
     } else {
-        form.post('/database');
+        form.post('/database', {
+            onSuccess: () => { showForm.value = false; },
+        });
     }
-    showForm.value = false;
 };
 
 const remove = (entry) => {
@@ -80,7 +83,7 @@ const remove = (entry) => {
                         <input v-model="form.group_affiliation" placeholder="Group"
                             class="rounded-md border-gray-300 uppercase shadow-sm focus:border-brand focus:ring-brand dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100" />
                         <div class="flex gap-2">
-                            <button type="submit" class="rounded-md bg-brand px-4 py-2 text-sm text-white hover:bg-brand/90">
+                            <button type="submit" :disabled="form.processing" class="rounded-md bg-brand px-4 py-2 text-sm text-white hover:bg-brand/90 disabled:opacity-50">
                                 Save
                             </button>
                             <button type="button" @click="showForm = false"
