@@ -42,6 +42,34 @@ Apps Script behaviors to replicate:
 | Scope | Single club (DX3ARS); stations from other groups still check in with their affiliation shown |
 | Migration | Import DATABASE only (~1,000 entries); old logs stay in the spreadsheet |
 | Admin | Approve/reject users; edit/delete database entries; manage sessions |
+| Component library | **shadcn-vue** (copy-paste components, token-based theming, Reka UI primitives) |
+| Design system | DX3ARS brand tokens (below), Inter + Space Grotesk, blue-dominant UI |
+
+## Design System (shadcn-vue + Tailwind v4)
+
+**Brand character:** rugged/technical, high contrast, professional admin, radio/communications-inspired, tablet-friendly touch targets.
+
+**Color tokens (OKLCH, from DX3ARS logo):**
+
+| Token | Hex | OKLCH | Usage |
+|-------|-----|-------|-------|
+| Brand Blue | `#1012BF` | `oklch(0.3768 0.2429 266.17)` | Primary actions, active nav (dominant color) |
+| Signal Red | `#E90101` | `oklch(0.5868 0.2404 29.20)` | Alerts, errors, destructive actions |
+| Signal Gold | `#FFB607` | `oklch(0.8235 0.1700 79.32)` | Highlights, TX/RX activity indicators |
+| Online Green | `#2CBB2B` | `oklch(0.6924 0.2146 142.75)` | Connected/online/live status |
+| Ink | `#111827` | `oklch(0.2101 0.0318 264.66)` | Text, headers, dark panels |
+| Surface | `#FFFFFF` | `oklch(1 0 0)` | Cards and panels |
+| Background | `#F6F7F9` | `oklch(0.9759 0.0029 264.54)` | App background |
+
+**Typography:**
+- Primary: **Inter** — 32/40 page titles, 22/28 section headings, 15/22 body, 12/16 labels
+- Display: **Space Grotesk** — frequency displays, callsigns, large statistics, radio activity indicators
+
+**Components (shadcn-vue):** Button (default/destructive/outline/secondary/ghost/signal), Input, Label, Select, Dialog, Table, Badge (online/offline/status), Checkbox, Card, DropdownMenu, Separator. Radio activity indicators styled with Signal Gold. All interactive targets sized for tablet touch.
+
+**Logo:** `~/Downloads/dx3ars.png` → copy to `public/images/dx3ars-logo.png`; used in auth screens and sidebar header as brand layer.
+
+**QA:** `/design-system` route renders every token/component for visual verification.
 
 ## Architecture
 
