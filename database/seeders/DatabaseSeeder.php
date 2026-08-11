@@ -10,11 +10,11 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         User::updateOrCreate(
-            ['email' => 'admin@dx3ars.test'],
+            ['email' => 'admin@dx3ars.ph'],
             [
-                'name' => 'Net Control Admin',
-                'callsign' => 'DY3EOR',
-                'location' => 'MEYCAUAYAN, BULACAN',
+                'name' => 'DX3ARS Admin',
+                'callsign' => 'DX3ARS',
+                'location' => 'MARILAO, BULACAN',
                 'group_affiliation' => 'DX3ARS',
                 'password' => 'password',
             ]
