@@ -161,3 +161,91 @@
         cursor: pointer;
     }
 }
+
+/* ── Ham Radio Control Panel Tokens ── */
+@layer base {
+  :root {
+    --panel-bg: oklch(0.18 0.02 264);
+    --panel-border: oklch(0.25 0.01 264);
+    --panel-inset: oklch(0.12 0.01 264);
+    --display-glow: oklch(0.82 0.17 79 / 0.15);
+    --readout-text: oklch(0.82 0.17 79);
+  }
+
+  .dark {
+    --panel-bg: oklch(0.18 0.02 264);
+    --panel-border: oklch(0.25 0.01 264);
+    --panel-inset: oklch(0.12 0.01 264);
+    --display-glow: oklch(0.82 0.17 79 / 0.15);
+    --readout-text: oklch(0.82 0.17 79);
+  }
+}
+
+/* ── Signal Meter Animation ── */
+@keyframes signal-bar-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes signal-meter-boot {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* ── Input Focus Glow ── */
+@keyframes input-glow-pulse {
+  0%, 100% {
+    box-shadow: inset 0 0 6px var(--display-glow);
+  }
+  50% {
+    box-shadow: inset 0 0 12px var(--display-glow);
+  }
+}
+
+/* ── Background Waveform Pattern ── */
+.control-panel-bg {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% 40%, oklch(0.3768 0.2429 266 / 0.05), transparent),
+    linear-gradient(oklch(0.145 0 0 / 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.145 0 0 / 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
+}
+
+/* ── Signal Meter Bar Styling ── */
+.signal-bar {
+  transform-origin: bottom;
+  animation: signal-bar-grow 0.4s ease-out forwards;
+}
+
+/* ── PTT Button States ── */
+.ptt-button {
+  transition: all 150ms ease;
+}
+
+.ptt-button:hover {
+  transform: scale(1.02);
+}
+
+.ptt-button:active {
+  transform: scale(0.98);
+  box-shadow: inset 0 2px 4px oklch(0.12 0.01 264 / 0.3);
+}
+
+/* ── Reduced Motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .signal-bar {
+    animation: none;
+    transform: scaleY(1);
+  }
+  .control-panel-bg {
+    background-image: none;
+  }
+}
