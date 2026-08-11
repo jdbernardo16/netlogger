@@ -61,7 +61,7 @@ const submit = () => {
                     <Input
                         id="name"
                         type="text"
-                        class="block w-full dark:bg-[oklch(0.14_0.01_264)] pl-9"
+                        class="block w-full text-white dark:bg-[oklch(0.14_0.01_264)] pl-9"
                         v-model="form.name"
                         required
                         autocomplete="name"
@@ -88,7 +88,7 @@ const submit = () => {
                     <Input
                         id="callsign"
                         type="text"
-                        class="block w-full dark:bg-[oklch(0.14_0.01_264)] pl-9 uppercase"
+                        class="block w-full text-white dark:bg-[oklch(0.14_0.01_264)] pl-9 uppercase"
                         v-model="form.callsign"
                         required
                         autofocus
@@ -116,7 +116,7 @@ const submit = () => {
                     <Input
                         id="location"
                         type="text"
-                        class="block w-full dark:bg-[oklch(0.14_0.01_264)] pl-9 uppercase"
+                        class="block w-full text-white dark:bg-[oklch(0.14_0.01_264)] pl-9 uppercase"
                         v-model="form.location"
                         required
                         autocomplete="location"
@@ -143,7 +143,7 @@ const submit = () => {
                     <Input
                         id="group_affiliation"
                         type="text"
-                        class="block w-full dark:bg-[oklch(0.14_0.01_264)] pl-9 uppercase"
+                        class="block w-full text-white dark:bg-[oklch(0.14_0.01_264)] pl-9 uppercase"
                         v-model="form.group_affiliation"
                         placeholder="DX3ARS"
                         autocomplete="group_affiliation"
@@ -172,7 +172,7 @@ const submit = () => {
                     <Input
                         id="email"
                         type="email"
-                        class="block w-full dark:bg-[oklch(0.14_0.01_264)] pl-9"
+                        class="block w-full text-white dark:bg-[oklch(0.14_0.01_264)] pl-9"
                         v-model="form.email"
                         required
                         autocomplete="username"
@@ -199,7 +199,7 @@ const submit = () => {
                     <Input
                         id="password"
                         type="password"
-                        class="block w-full dark:bg-[oklch(0.14_0.01_264)] pl-9"
+                        class="block w-full text-white dark:bg-[oklch(0.14_0.01_264)] pl-9"
                         v-model="form.password"
                         required
                         autocomplete="new-password"
@@ -226,7 +226,7 @@ const submit = () => {
                     <Input
                         id="password_confirmation"
                         type="password"
-                        class="block w-full dark:bg-[oklch(0.14_0.01_264)] pl-9"
+                        class="block w-full text-white dark:bg-[oklch(0.14_0.01_264)] pl-9"
                         v-model="form.password_confirmation"
                         required
                         autocomplete="new-password"
