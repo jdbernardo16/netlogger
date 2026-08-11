@@ -12,6 +12,8 @@ class NetcallSessionFactory extends Factory
         return [
             'name' => NetcallSession::DEFAULT_NAME,
             'frequency' => NetcallSession::DEFAULT_FREQUENCY,
+            'controller_callsign' => 'DY3EOR',
+            'controller_name' => 'EXIE',
             'notes' => null,
         ];
     }

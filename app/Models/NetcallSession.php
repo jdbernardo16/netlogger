@@ -18,7 +18,8 @@ class NetcallSession extends Model
     protected $table = 'netcall_sessions';
 
     protected $fillable = [
-        'name', 'frequency', 'notes', 'started_at', 'ended_at', 'created_by',
+        'name', 'frequency', 'notes', 'controller_callsign', 'controller_name',
+        'started_at', 'ended_at', 'created_by',
     ];
 
     protected function casts(): array

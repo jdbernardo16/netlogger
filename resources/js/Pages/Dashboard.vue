@@ -1,16 +1,20 @@
 <script setup>
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import PrimaryButton from '@/Components/PrimaryButton.vue';
-import { Link, useForm } from '@inertiajs/vue3';
+import { Link, useForm, usePage } from '@inertiajs/vue3';
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 
 defineProps({ sessions: Array });
+
+const { auth } = usePage().props;
 
 const showModal = ref(false);
 const form = useForm({
     // keep in sync with NetcallSession::DEFAULT_*
     name: 'DX3ARS NET',
     frequency: '145.620',
+    controller_callsign: auth.user?.callsign ?? '',
+    controller_name: auth.user?.name ?? '',
     notes: '',
 });
 
@@ -46,6 +50,7 @@ const submit = () => {
                             <tr>
                                 <th scope="col" class="px-4 py-3 text-left">Session</th>
                                 <th scope="col" class="px-4 py-3 text-left">Frequency</th>
+                                <th scope="col" class="px-4 py-3 text-left">Controller</th>
                                 <th scope="col" class="px-4 py-3 text-left">Started</th>
                                 <th scope="col" class="px-4 py-3 text-left">Ended</th>
                                 <th scope="col" class="px-4 py-3 text-left">Stations</th>
@@ -61,6 +66,13 @@ const submit = () => {
                                     </span>
                                 </td>
                                 <td class="px-4 py-3">{{ session.frequency }}</td>
+                                <td class="px-4 py-3">
+                                    <template v-if="session.controller_callsign">
+                                        <span class="font-mono">{{ session.controller_callsign }}</span>
+                                        <span v-if="session.controller_name" class="ml-1 text-gray-500 dark:text-gray-400">/ {{ session.controller_name }}</span>
+                                    </template>
+                                    <span v-else class="text-gray-400">—</span>
+                                </td>
                                 <td class="px-4 py-3">{{ session.started_at }}</td>
                                 <td class="px-4 py-3">{{ session.ended_at ?? '—' }}</td>
                                 <td class="px-4 py-3">{{ session.checkins_count }}</td>
@@ -72,7 +84,7 @@ const submit = () => {
                                 </td>
                             </tr>
                             <tr v-if="sessions.length === 0">
-                                <td colspan="6" class="px-4 py-8 text-center text-gray-500">
+                                <td colspan="7" class="px-4 py-8 text-center text-gray-500">
                                     No sessions yet. Start your first netcall!
                                 </td>
                             </tr>
@@ -96,6 +108,18 @@ const submit = () => {
                         <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Frequency (MHz)</label>
                         <input v-model="form.frequency" type="text"
                             class="mt-1 w-full rounded-md border-gray-300 shadow-sm focus:border-brand focus:ring-brand dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100" />
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Controller Callsign</label>
+                            <input v-model="form.controller_callsign" type="text" required
+                                class="mt-1 w-full rounded-md border-gray-300 font-mono uppercase shadow-sm focus:border-brand focus:ring-brand dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100" />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Controller Name</label>
+                            <input v-model="form.controller_name" type="text" required
+                                class="mt-1 w-full rounded-md border-gray-300 shadow-sm focus:border-brand focus:ring-brand dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100" />
+                        </div>
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Notes</label>

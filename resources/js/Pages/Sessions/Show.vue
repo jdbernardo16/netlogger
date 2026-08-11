@@ -1,7 +1,7 @@
 <script setup>
 import axios from 'axios';
-import { router } from '@inertiajs/vue3';
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { router, usePage } from '@inertiajs/vue3';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { Badge } from '@/Components/ui/badge';
 import { Button } from '@/Components/ui/button';
@@ -34,6 +34,39 @@ const ending = ref(false);
 
 const checkins = ref([...props.checkins]);
 watch(() => props.checkins, (value) => { checkins.value = value; });
+
+// ---------- Live clock ----------
+const { app_timezone: appTimezone } = usePage().props;
+const timezone = appTimezone ?? 'Asia/Manila';
+const now = ref(new Date());
+const clockText = computed(() =>
+    new Intl.DateTimeFormat('en-GB', {
+        timeZone: timezone,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false,
+    }).format(now.value)
+);
+const clockDate = computed(() =>
+    new Intl.DateTimeFormat('en-GB', {
+        timeZone: timezone,
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+    }).format(now.value)
+);
+let clockTimer = null;
+const startClock = () => {
+    stopClock();
+    clockTimer = setInterval(() => { now.value = new Date(); }, 1000);
+};
+const stopClock = () => {
+    if (clockTimer) {
+        clearInterval(clockTimer);
+        clockTimer = null;
+    }
+};
 
 let debounceTimer = null;
 let searchSeq = 0;
@@ -222,10 +255,14 @@ const startPolling = () => {
     }, 5000);
 };
 
-onMounted(startPolling);
+onMounted(() => {
+    startPolling();
+    startClock();
+});
 watch(() => props.is_live, (live) => (live ? startPolling() : stopPolling()));
 onBeforeUnmount(() => {
     stopPolling();
+    stopClock();
     clearTimeout(debounceTimer);
     clearTimeout(blurTimer);
 });
@@ -243,6 +280,12 @@ onBeforeUnmount(() => {
                         <p class="mt-1 text-sm text-muted-foreground">
                             <span v-if="session.frequency" class="font-mono font-semibold text-brand dark:text-brand">{{ session.frequency }}</span>
                             <span v-if="session.frequency" class="mx-2">·</span>
+                            <template v-if="session.controller_callsign">
+                                <span class="font-mono font-semibold text-ink dark:text-white">{{ session.controller_callsign }}</span>
+                                <span v-if="session.controller_name" class="mx-1">/</span>
+                                <span v-if="session.controller_name">{{ session.controller_name }}</span>
+                                <span class="mx-2">·</span>
+                            </template>
                             Started {{ session.started_at }}
                             <template v-if="!is_live && session.ended_at">
                                 <span class="mx-2">·</span>
@@ -252,6 +295,14 @@ onBeforeUnmount(() => {
                         <p v-if="session.notes" class="mt-2 max-w-2xl text-sm text-muted-foreground">{{ session.notes }}</p>
                     </div>
                     <div class="flex items-center gap-2">
+                        <div class="mr-1 flex flex-col items-end rounded-lg border border-brand/30 bg-brand/5 px-3 py-1.5 dark:bg-brand/10">
+                            <span class="font-display text-2xl font-bold leading-none tabular-nums text-ink dark:text-white">
+                                {{ clockText }}
+                            </span>
+                            <span class="mt-0.5 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+                                {{ clockDate }}
+                            </span>
+                        </div>
                         <Badge v-if="is_live" class="bg-online text-white dark:bg-online">
                             <span class="mr-1 inline-block size-2 animate-pulse rounded-full bg-white" />
                             LIVE

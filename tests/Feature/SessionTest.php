@@ -9,11 +9,15 @@ test('approved user can create a session', function () {
     $response = $this->actingAs($user)->post('/sessions', [
         'name' => 'DX3ARS NET',
         'frequency' => '145.620',
+        'controller_callsign' => 'dy3eor',
+        'controller_name' => 'EXIE',
         'notes' => 'Weekly net',
     ]);
 
     $response->assertRedirect(route('sessions.show', NetcallSession::first()));
     expect(NetcallSession::first()->frequency)->toBe('145.620');
+    expect(NetcallSession::first()->controller_callsign)->toBe('DY3EOR');
+    expect(NetcallSession::first()->controller_name)->toBe('EXIE');
     expect(NetcallSession::first()->started_at)->not->toBeNull();
     expect(NetcallSession::first()->ended_at)->toBeNull();
 });

@@ -21,6 +21,8 @@ class SessionController extends Controller
                 'id' => $session->id,
                 'name' => $session->name,
                 'frequency' => $session->frequency,
+                'controller_callsign' => $session->controller_callsign,
+                'controller_name' => $session->controller_name,
                 'started_at' => $session->started_at?->format('M d, Y · h:i A'),
                 'ended_at' => $session->ended_at?->format('M d, Y · h:i A'),
                 'checkins_count' => $session->checkins_count,
@@ -37,11 +39,14 @@ class SessionController extends Controller
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'frequency' => ['nullable', 'string', 'max:32'],
+            'controller_callsign' => ['nullable', 'string', 'max:16'],
+            'controller_name' => ['nullable', 'string', 'max:255'],
             'notes' => ['nullable', 'string'],
         ]);
 
         $session = NetcallSession::create([
             ...$validated,
+            'controller_callsign' => strtoupper(trim((string) $validated['controller_callsign'])),
             'created_by' => $request->user()->id,
         ]);
 
@@ -56,6 +61,8 @@ class SessionController extends Controller
                 'name' => $session->name,
                 'frequency' => $session->frequency,
                 'notes' => $session->notes,
+                'controller_callsign' => $session->controller_callsign,
+                'controller_name' => $session->controller_name,
                 'started_at' => $session->started_at?->format('M d, Y · h:i A'),
                 'ended_at' => $session->ended_at?->format('M d, Y · h:i A'),
             ],
