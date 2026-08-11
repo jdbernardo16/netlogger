@@ -40,7 +40,7 @@ const submit = () => {
         </div>
 
         <!-- Page heading -->
-        <h1 class="mb-6 text-center font-display text-2xl font-semibold uppercase tracking-widest text-foreground">
+        <h1 class="mb-6 text-center font-display text-2xl font-semibold uppercase tracking-widest text-white">
             Net Control Access
         </h1>
 
