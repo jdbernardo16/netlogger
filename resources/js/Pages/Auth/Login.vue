@@ -123,11 +123,11 @@ const submit = () => {
             <div class="mt-4">
                 <Button
                     type="submit"
-                    class="w-full ptt-button font-display text-sm font-medium uppercase tracking-wide"
+                    class="w-full ptt-button bg-signal font-display text-sm font-medium uppercase tracking-wide text-ink hover:bg-signal/80"
                     :class="[
                         form.processing
                             ? 'animate-pulse'
-                            : 'hover:bg-signal hover:text-ink',
+                            : '',
                     ]"
                     :disabled="form.processing"
                 >
