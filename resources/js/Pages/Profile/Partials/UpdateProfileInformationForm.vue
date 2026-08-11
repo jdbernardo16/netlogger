@@ -3,7 +3,7 @@ import InputError from "@/Components/InputError.vue";
 import InputLabel from "@/Components/InputLabel.vue";
 import { Button } from "@/Components/ui/button";
 import { Input } from "@/Components/ui/input";
-import { Save } from "@lucide/vue";
+import { Save, User } from "@lucide/vue";
 import { Link, useForm, usePage } from "@inertiajs/vue3";
 
 defineProps({
@@ -30,32 +30,49 @@ const form = useForm({
             class="mt-6 space-y-6"
         >
             <div>
-                <InputLabel for="name" value="Name" />
-
-                <Input
-                    id="name"
-                    type="text"
-                    class="mt-1 block w-full"
-                    v-model="form.name"
-                    required
-                    autofocus
-                    autocomplete="name"
+                <InputLabel
+                    for="name"
+                    value="Operator Name"
+                    class="font-mono text-xs uppercase tracking-wider"
+                    style="color: var(--readout-text);"
                 />
+
+                <div class="relative mt-1">
+                    <User
+                        class="absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+                    />
+                    <Input
+                        id="name"
+                        type="text"
+                        class="block w-full pl-9"
+                        v-model="form.name"
+                        required
+                        autofocus
+                        autocomplete="name"
+                    />
+                </div>
 
                 <InputError class="mt-2" :message="form.errors.name" />
             </div>
 
             <div>
-                <InputLabel for="email" value="Email" />
-
-                <Input
-                    id="email"
-                    type="email"
-                    class="mt-1 block w-full"
-                    v-model="form.email"
-                    required
-                    autocomplete="username"
+                <InputLabel
+                    for="email"
+                    value="Email"
+                    class="font-mono text-xs uppercase tracking-wider"
+                    style="color: var(--readout-text);"
                 />
+
+                <div class="relative mt-1">
+                    <Input
+                        id="email"
+                        type="email"
+                        class="block w-full"
+                        v-model="form.email"
+                        required
+                        autocomplete="username"
+                    />
+                </div>
 
                 <InputError class="mt-2" :message="form.errors.email" />
             </div>
@@ -67,7 +84,7 @@ const form = useForm({
                         :href="route('verification.send')"
                         method="post"
                         as="button"
-                        class="rounded-md text-sm text-muted-foreground underline hover:text-white focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2"
+                        class="rounded-md text-sm text-muted-foreground underline hover:text-foreground focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2"
                     >
                         Click here to re-send the verification email.
                     </Link>
@@ -82,7 +99,10 @@ const form = useForm({
             </div>
 
             <div class="flex items-center gap-4">
-                <Button :disabled="form.processing">
+                <Button
+                    :disabled="form.processing"
+                    class="bg-signal text-ink hover:bg-signal/80"
+                >
                     <Save class="size-4" />
                     Save
                 </Button>

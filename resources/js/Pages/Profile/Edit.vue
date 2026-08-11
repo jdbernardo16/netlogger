@@ -21,8 +21,8 @@ defineProps({
 
     <AuthenticatedLayout>
         <template #header>
-            <h2 class="text-xl font-semibold leading-tight text-foreground">
-                Profile
+            <h2 class="font-display text-xl font-bold uppercase tracking-widest text-ink dark:text-white">
+                Station Profile
             </h2>
         </template>
 
@@ -30,9 +30,9 @@ defineProps({
             <div class="mx-auto max-w-7xl space-y-6 sm:px-6 lg:px-8">
                 <Card>
                     <CardHeader>
-                        <CardTitle class="font-display">Profile Information</CardTitle>
+                        <CardTitle class="font-display font-semibold uppercase tracking-wide">Station Information</CardTitle>
                         <CardDescription>
-                            Update your account's profile information and email address.
+                            Update your station's profile information and email address.
                         </CardDescription>
                     </CardHeader>
                     <CardContent>
@@ -46,9 +46,9 @@ defineProps({
 
                 <Card>
                     <CardHeader>
-                        <CardTitle class="font-display">Update Password</CardTitle>
+                        <CardTitle class="font-display font-semibold uppercase tracking-wide">Update Passcode</CardTitle>
                         <CardDescription>
-                            Ensure your account is using a long, random password to stay secure.
+                            Ensure your station is using a long, random passcode to stay secure.
                         </CardDescription>
                     </CardHeader>
                     <CardContent>
@@ -58,7 +58,7 @@ defineProps({
 
                 <Card>
                     <CardHeader>
-                        <CardTitle class="font-display">Delete Account</CardTitle>
+                        <CardTitle class="font-display font-semibold uppercase tracking-wide">Delete Account</CardTitle>
                         <CardDescription>
                             Once your account is deleted, all of its resources and data will be
                             permanently deleted. Before deleting your account, please download any

@@ -18,13 +18,7 @@ import {
     TableRow,
 } from "@/Components/ui/table";
 import SignalMeter from "@/Components/SignalMeter.vue";
-import {
-    CheckCheck,
-    Download,
-    Printer,
-    RadioTower,
-    Square,
-} from "@lucide/vue";
+import { CheckCheck, Download, Printer, RadioTower, Square } from "@lucide/vue";
 
 const props = defineProps({
     session: Object,
@@ -57,8 +51,7 @@ const openPrint = () => {
 };
 
 const endConfirmDescription = computed(
-    () =>
-        `Close session "${props.session.name}" and stop accepting check-ins?`,
+    () => `Close session "${props.session.name}" and stop accepting check-ins?`,
 );
 
 const checkins = ref([...props.checkins]);
@@ -389,7 +382,10 @@ onBeforeUnmount(() => {
                             >
                                 {{ session.name }}
                             </h1>
-                            <SignalMeter v-if="is_live" class="hidden sm:flex" />
+                            <SignalMeter
+                                v-if="is_live"
+                                class="hidden sm:flex"
+                            />
                         </div>
                         <p class="mt-1 text-sm text-muted-foreground">
                             <span
@@ -453,15 +449,11 @@ onBeforeUnmount(() => {
                             </Badge>
                             <Badge v-else variant="secondary">ENDED</Badge>
                         </div>
-                        <div class="flex flex-wrap items-center justify-end gap-2">
-                            <Button
-                                variant="outline"
-                                size="sm"
-                                as-child
-                            >
-                                <a
-                                    :href="route('sessions.export', session.id)"
-                                >
+                        <div
+                            class="flex flex-wrap items-center justify-end gap-2"
+                        >
+                            <Button variant="outline" size="sm" as-child>
+                                <a :href="route('sessions.export', session.id)">
                                     <Download class="size-4" />
                                     CSV
                                 </a>
@@ -488,290 +480,314 @@ onBeforeUnmount(() => {
                     </div>
                 </header>
 
-                <div class="mt-8 grid grid-cols-2 gap-4 lg:max-w-xl">
-                    <Card class="control-panel-card">
-                        <CardHeader
-                            class="flex-row items-start justify-between space-y-0 pb-1"
-                        >
-                            <CardTitle
-                                class="font-mono text-xs font-medium uppercase tracking-wider"
-                                style="color: var(--readout-text);"
-                                >Check-ins</CardTitle
-                            >
-                            <div
-                                class="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary dark:bg-signal/10 dark:text-signal"
-                            >
-                                <RadioTower class="size-4" />
-                            </div>
-                        </CardHeader>
-                        <CardContent class="pt-1">
-                            <div
-                                class="font-display text-3xl font-bold tabular-nums text-ink dark:text-white"
-                            >
-                                {{ checkins.length }}
-                            </div>
-                        </CardContent>
-                    </Card>
-                    <Card class="control-panel-card">
-                        <CardHeader
-                            class="flex-row items-start justify-between space-y-0 pb-1"
-                        >
-                            <CardTitle
-                                class="font-mono text-xs font-medium uppercase tracking-wider"
-                                style="color: var(--readout-text);"
-                                >Acknowledged</CardTitle
-                            >
-                            <div
-                                class="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary dark:bg-signal/10 dark:text-signal"
-                            >
-                                <CheckCheck class="size-4" />
-                            </div>
-                        </CardHeader>
-                        <CardContent class="pt-1">
-                            <div
-                                class="font-display text-3xl font-bold tabular-nums text-ink dark:text-white"
-                            >
-                                {{ acknowledgedCount }}
-                            </div>
-                        </CardContent>
-                    </Card>
-                </div>
-
                 <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
-                    <Card class="h-fit control-panel-card">
-                        <CardHeader>
-                            <CardTitle class="font-display font-semibold uppercase tracking-wide"
-                                >Log Check-In</CardTitle
-                            >
-                        </CardHeader>
-                        <CardContent class="space-y-4">
-                            <div class="relative">
-                                <label
-                                    for="callsign-search"
-                                    class="mb-1 block font-mono text-xs uppercase tracking-wider"
-                                    style="color: var(--readout-text);"
-                                    >Callsign</label
+                    <div class="space-y-6">
+                        <div class="grid grid-cols-2 gap-4 w-full">
+                            <Card class="control-panel-card">
+                                <CardHeader
+                                    class="flex-row items-start justify-between space-y-0 pb-1"
                                 >
-                                <Input
-                                    id="callsign-search"
-                                    v-model="searchQuery"
-                                    placeholder="Search callsign or name…"
-                                    autocomplete="off"
-                                    class="h-10 font-mono text-base uppercase dark:bg-[oklch(0.14_0.01_264)]"
-                                    @input="onSearch"
-                                    @focus="onFocus"
-                                    @blur="onBlur"
-                                    @keydown="onKeydown"
-                                />
-                                <div
-                                    v-if="focused && searchResults.length > 0"
-                                    class="absolute z-20 mt-1 w-full overflow-hidden rounded-lg border border-border bg-card shadow-lg"
-                                >
-                                    <button
-                                        v-for="(
-                                            station, index
-                                        ) in searchResults"
-                                        :key="station.id"
-                                        type="button"
-                                        :class="[
-                                            'flex w-full items-center justify-between gap-2 border-b border-border px-3 py-2 text-left last:border-b-0 hover:bg-muted',
-                                            index === highlightIndex
-                                                ? 'bg-muted'
-                                                : '',
-                                        ]"
-                                        @mousedown.prevent="
-                                            selectStation(station)
-                                        "
+                                    <CardTitle
+                                        class="font-mono text-xs font-medium uppercase tracking-wider"
+                                        style="color: var(--readout-text)"
+                                        >Check-ins</CardTitle
                                     >
-                                        <span
-                                            class="font-mono text-sm font-semibold text-brand"
-                                            >{{ station.callsign }}</span
-                                        >
-                                        <span
-                                            class="truncate text-xs text-muted-foreground"
-                                        >
-                                            {{ station.name
-                                            }}{{
-                                                station.location
-                                                    ? ` · ${station.location}`
-                                                    : ""
-                                            }}
-                                        </span>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div
-                                v-if="selected"
-                                class="rounded-lg border border-brand/30 bg-brand/5 p-4 dark:bg-brand/10"
-                            >
-                                <p
-                                    class="font-display text-xl font-bold text-ink dark:text-white"
+                                    <div
+                                        class="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary dark:bg-signal/10 dark:text-signal"
+                                    >
+                                        <RadioTower class="size-4" />
+                                    </div>
+                                </CardHeader>
+                                <CardContent class="pt-1">
+                                    <div
+                                        class="font-display text-3xl font-bold tabular-nums text-ink dark:text-white"
+                                    >
+                                        {{ checkins.length }}
+                                    </div>
+                                </CardContent>
+                            </Card>
+                            <Card class="control-panel-card">
+                                <CardHeader
+                                    class="flex-row items-start justify-between space-y-0 pb-1"
                                 >
-                                    {{ selected.callsign }}
-                                </p>
-                                <dl
-                                    class="mt-2 grid grid-cols-1 gap-x-4 gap-y-1 text-sm sm:grid-cols-2"
+                                    <CardTitle
+                                        class="font-mono text-xs font-medium uppercase tracking-wider"
+                                        style="color: var(--readout-text)"
+                                        >Acknowledged</CardTitle
+                                    >
+                                    <div
+                                        class="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary dark:bg-signal/10 dark:text-signal"
+                                    >
+                                        <CheckCheck class="size-4" />
+                                    </div>
+                                </CardHeader>
+                                <CardContent class="pt-1">
+                                    <div
+                                        class="font-display text-3xl font-bold tabular-nums text-ink dark:text-white"
+                                    >
+                                        {{ acknowledgedCount }}
+                                    </div>
+                                </CardContent>
+                            </Card>
+                        </div>
+                        <Card class="h-fit control-panel-card">
+                            <CardHeader>
+                                <CardTitle
+                                    class="font-display font-semibold uppercase tracking-wide"
+                                    >Log Check-In</CardTitle
                                 >
-                                    <div>
-                                        <dt
-                                            class="font-mono text-xs uppercase tracking-wider"
-                                            style="color: var(--readout-text);"
-                                        >
-                                            Name
-                                        </dt>
-                                        <dd
-                                            class="font-medium text-ink dark:text-white"
-                                        >
-                                            {{ selected.name || "—" }}
-                                        </dd>
-                                    </div>
-                                    <div>
-                                        <dt
-                                            class="font-mono text-xs uppercase tracking-wider"
-                                            style="color: var(--readout-text);"
-                                        >
-                                            Group
-                                        </dt>
-                                        <dd
-                                            class="font-medium text-ink dark:text-white"
-                                        >
-                                            {{
-                                                selected.group_affiliation ||
-                                                "—"
-                                            }}
-                                        </dd>
-                                    </div>
-                                    <div class="sm:col-span-2">
-                                        <dt
-                                            class="font-mono text-xs uppercase tracking-wider"
-                                            style="color: var(--readout-text);"
-                                        >
-                                            Location
-                                        </dt>
-                                        <dd
-                                            class="font-medium text-ink dark:text-white"
-                                        >
-                                            {{ selected.location || "—" }}
-                                        </dd>
-                                    </div>
-                                </dl>
-                            </div>
-
-                            <div
-                                v-if="showQuickAdd"
-                                class="rounded-lg border border-danger/30 bg-danger/5 p-4 dark:bg-danger/10"
-                            >
-                                <p
-                                    class="text-sm font-semibold text-ink dark:text-white"
-                                >
-                                    Not in database — add details
-                                </p>
-                                <div class="mt-3 space-y-3">
-                                    <div>
-                                        <label
-                                            for="quick-callsign"
-                                            class="mb-1 block font-mono text-xs uppercase tracking-wider"
-                                            style="color: var(--readout-text);"
-                                            >Callsign</label
-                                        >
-                                        <Input
-                                            id="quick-callsign"
-                                            v-model="quickForm.callsign"
-                                            disabled
-                                            class="h-9 font-mono uppercase dark:bg-[oklch(0.14_0.01_264)]"
-                                        />
-                                    </div>
-                                    <div>
-                                        <label
-                                            for="quick-name"
-                                            class="mb-1 block font-mono text-xs uppercase tracking-wider"
-                                            style="color: var(--readout-text);"
-                                            >Name</label
-                                        >
-                                        <Input
-                                            id="quick-name"
-                                            v-model="quickForm.name"
-                                            class="h-9 dark:bg-[oklch(0.14_0.01_264)]"
-                                        />
-                                    </div>
-                                    <div>
-                                        <label
-                                            for="quick-location"
-                                            class="mb-1 block font-mono text-xs uppercase tracking-wider"
-                                            style="color: var(--readout-text);"
-                                            >Location</label
-                                        >
-                                        <Input
-                                            id="quick-location"
-                                            v-model="quickForm.location"
-                                            class="h-9 dark:bg-[oklch(0.14_0.01_264)]"
-                                        />
-                                    </div>
-                                    <div>
-                                        <label
-                                            for="quick-group"
-                                            class="mb-1 block font-mono text-xs uppercase tracking-wider"
-                                            style="color: var(--readout-text);"
-                                            >Group Affiliation</label
-                                        >
-                                        <Input
-                                            id="quick-group"
-                                            v-model="
-                                                quickForm.group_affiliation
+                            </CardHeader>
+                            <CardContent class="space-y-4">
+                                <div class="relative">
+                                    <label
+                                        for="callsign-search"
+                                        class="mb-1 block font-mono text-xs uppercase tracking-wider"
+                                        style="color: var(--readout-text)"
+                                        >Callsign</label
+                                    >
+                                    <Input
+                                        id="callsign-search"
+                                        v-model="searchQuery"
+                                        placeholder="Search callsign or name…"
+                                        autocomplete="off"
+                                        class="h-10 font-mono text-base uppercase dark:bg-[oklch(0.14_0.01_264)]"
+                                        @input="onSearch"
+                                        @focus="onFocus"
+                                        @blur="onBlur"
+                                        @keydown="onKeydown"
+                                    />
+                                    <div
+                                        v-if="
+                                            focused && searchResults.length > 0
+                                        "
+                                        class="absolute z-20 mt-1 w-full overflow-hidden rounded-lg border border-border bg-card shadow-lg"
+                                    >
+                                        <button
+                                            v-for="(
+                                                station, index
+                                            ) in searchResults"
+                                            :key="station.id"
+                                            type="button"
+                                            :class="[
+                                                'flex w-full items-center justify-between gap-2 border-b border-border px-3 py-2 text-left last:border-b-0 hover:bg-muted',
+                                                index === highlightIndex
+                                                    ? 'bg-muted'
+                                                    : '',
+                                            ]"
+                                            @mousedown.prevent="
+                                                selectStation(station)
                                             "
-                                            class="h-9 dark:bg-[oklch(0.14_0.01_264)]"
-                                        />
-                                    </div>
-                                    <div class="flex flex-wrap gap-2 pt-1">
-                                        <Button
-                                            :disabled="quickBusy || !is_live"
-                                            @click="submitQuickAdd(true)"
-                                            >Add to DB + Log</Button
                                         >
-                                        <Button
-                                            variant="secondary"
-                                            :disabled="quickBusy || !is_live"
-                                            @click="submitQuickAdd(false)"
-                                            >Add to DB only</Button
-                                        >
+                                            <span
+                                                class="font-mono text-sm font-semibold text-brand"
+                                                >{{ station.callsign }}</span
+                                            >
+                                            <span
+                                                class="truncate text-xs text-muted-foreground"
+                                            >
+                                                {{ station.name
+                                                }}{{
+                                                    station.location
+                                                        ? ` · ${station.location}`
+                                                        : ""
+                                                }}
+                                            </span>
+                                        </button>
                                     </div>
                                 </div>
-                            </div>
 
-                            <p
-                                v-if="error"
-                                class="rounded-md bg-danger/10 px-3 py-2 text-sm font-medium text-danger"
-                                role="alert"
-                            >
-                                {{ error }}
-                            </p>
+                                <div
+                                    v-if="selected"
+                                    class="rounded-lg border border-brand/30 bg-brand/5 p-4 dark:bg-brand/10"
+                                >
+                                    <p
+                                        class="font-display text-xl font-bold text-ink dark:text-white"
+                                    >
+                                        {{ selected.callsign }}
+                                    </p>
+                                    <dl
+                                        class="mt-2 grid grid-cols-1 gap-x-4 gap-y-1 text-sm sm:grid-cols-2"
+                                    >
+                                        <div>
+                                            <dt
+                                                class="font-mono text-xs uppercase tracking-wider"
+                                                style="
+                                                    color: var(--readout-text);
+                                                "
+                                            >
+                                                Name
+                                            </dt>
+                                            <dd
+                                                class="font-medium text-ink dark:text-white"
+                                            >
+                                                {{ selected.name || "—" }}
+                                            </dd>
+                                        </div>
+                                        <div>
+                                            <dt
+                                                class="font-mono text-xs uppercase tracking-wider"
+                                                style="
+                                                    color: var(--readout-text);
+                                                "
+                                            >
+                                                Group
+                                            </dt>
+                                            <dd
+                                                class="font-medium text-ink dark:text-white"
+                                            >
+                                                {{
+                                                    selected.group_affiliation ||
+                                                    "—"
+                                                }}
+                                            </dd>
+                                        </div>
+                                        <div class="sm:col-span-2">
+                                            <dt
+                                                class="font-mono text-xs uppercase tracking-wider"
+                                                style="
+                                                    color: var(--readout-text);
+                                                "
+                                            >
+                                                Location
+                                            </dt>
+                                            <dd
+                                                class="font-medium text-ink dark:text-white"
+                                            >
+                                                {{ selected.location || "—" }}
+                                            </dd>
+                                        </div>
+                                    </dl>
+                                </div>
 
-                            <div class="flex gap-2 pt-1">
-                                <Button
-                                    class="h-11 flex-1 bg-signal text-ink hover:bg-signal/80"
-                                    size="lg"
-                                    :disabled="checkingIn || !is_live"
-                                    @click="logCheckin()"
+                                <div
+                                    v-if="showQuickAdd"
+                                    class="rounded-lg border border-danger/30 bg-danger/5 p-4 dark:bg-danger/10"
                                 >
-                                    <RadioTower class="size-4" />
-                                    Check In
-                                </Button>
-                                <Button
-                                    variant="secondary"
-                                    size="lg"
-                                    @click="clearSelection"
-                                    >Clear</Button
+                                    <p
+                                        class="text-sm font-semibold text-ink dark:text-white"
+                                    >
+                                        Not in database — add details
+                                    </p>
+                                    <div class="mt-3 space-y-3">
+                                        <div>
+                                            <label
+                                                for="quick-callsign"
+                                                class="mb-1 block font-mono text-xs uppercase tracking-wider"
+                                                style="
+                                                    color: var(--readout-text);
+                                                "
+                                                >Callsign</label
+                                            >
+                                            <Input
+                                                id="quick-callsign"
+                                                v-model="quickForm.callsign"
+                                                disabled
+                                                class="h-9 font-mono uppercase dark:bg-[oklch(0.14_0.01_264)]"
+                                            />
+                                        </div>
+                                        <div>
+                                            <label
+                                                for="quick-name"
+                                                class="mb-1 block font-mono text-xs uppercase tracking-wider"
+                                                style="
+                                                    color: var(--readout-text);
+                                                "
+                                                >Name</label
+                                            >
+                                            <Input
+                                                id="quick-name"
+                                                v-model="quickForm.name"
+                                                class="h-9 dark:bg-[oklch(0.14_0.01_264)]"
+                                            />
+                                        </div>
+                                        <div>
+                                            <label
+                                                for="quick-location"
+                                                class="mb-1 block font-mono text-xs uppercase tracking-wider"
+                                                style="
+                                                    color: var(--readout-text);
+                                                "
+                                                >Location</label
+                                            >
+                                            <Input
+                                                id="quick-location"
+                                                v-model="quickForm.location"
+                                                class="h-9 dark:bg-[oklch(0.14_0.01_264)]"
+                                            />
+                                        </div>
+                                        <div>
+                                            <label
+                                                for="quick-group"
+                                                class="mb-1 block font-mono text-xs uppercase tracking-wider"
+                                                style="
+                                                    color: var(--readout-text);
+                                                "
+                                                >Group Affiliation</label
+                                            >
+                                            <Input
+                                                id="quick-group"
+                                                v-model="
+                                                    quickForm.group_affiliation
+                                                "
+                                                class="h-9 dark:bg-[oklch(0.14_0.01_264)]"
+                                            />
+                                        </div>
+                                        <div class="flex flex-wrap gap-2 pt-1">
+                                            <Button
+                                                :disabled="
+                                                    quickBusy || !is_live
+                                                "
+                                                @click="submitQuickAdd(true)"
+                                                >Add to DB + Log</Button
+                                            >
+                                            <Button
+                                                variant="secondary"
+                                                :disabled="
+                                                    quickBusy || !is_live
+                                                "
+                                                @click="submitQuickAdd(false)"
+                                                >Add to DB only</Button
+                                            >
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <p
+                                    v-if="error"
+                                    class="rounded-md bg-danger/10 px-3 py-2 text-sm font-medium text-danger"
+                                    role="alert"
                                 >
-                            </div>
-                        </CardContent>
-                    </Card>
+                                    {{ error }}
+                                </p>
+
+                                <div class="flex gap-2 pt-1">
+                                    <Button
+                                        class="h-11 flex-1 bg-signal text-ink hover:bg-signal/80"
+                                        size="lg"
+                                        :disabled="checkingIn || !is_live"
+                                        @click="logCheckin()"
+                                    >
+                                        <RadioTower class="size-4" />
+                                        Check In
+                                    </Button>
+                                    <Button
+                                        variant="secondary"
+                                        size="lg"
+                                        @click="clearSelection"
+                                        >Clear</Button
+                                    >
+                                </div>
+                            </CardContent>
+                        </Card>
+                    </div>
 
                     <Card class="control-panel-card">
                         <CardHeader
                             class="flex-row items-center justify-between space-y-0"
                         >
-                            <CardTitle class="font-display font-semibold uppercase tracking-wide">
+                            <CardTitle
+                                class="font-display font-semibold uppercase tracking-wide"
+                            >
                                 Session Log
                                 <span
                                     class="ml-2 text-sm font-normal text-muted-foreground"
@@ -833,7 +849,9 @@ onBeforeUnmount(() => {
                                             </TableCell>
                                             <TableCell
                                                 class="font-mono text-sm font-semibold text-brand dark:text-brand"
-                                                >{{ checkin.callsign }}</TableCell
+                                                >{{
+                                                    checkin.callsign
+                                                }}</TableCell
                                             >
                                             <TableCell>{{
                                                 checkin.name || "—"
@@ -842,8 +860,7 @@ onBeforeUnmount(() => {
                                                 checkin.location || "—"
                                             }}</TableCell>
                                             <TableCell>{{
-                                                checkin.group_affiliation ||
-                                                "—"
+                                                checkin.group_affiliation || "—"
                                             }}</TableCell>
                                             <TableCell
                                                 class="text-right tabular-nums text-muted-foreground"

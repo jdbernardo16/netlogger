@@ -38,16 +38,26 @@ const updatePassword = () => {
     <section>
         <form @submit.prevent="updatePassword" class="mt-6 space-y-6">
             <div>
-                <InputLabel for="current_password" value="Current Password" />
-
-                <Input
-                    id="current_password"
-                    ref="currentPasswordInput"
-                    v-model="form.current_password"
-                    type="password"
-                    class="mt-1 block w-full"
-                    autocomplete="current-password"
+                <InputLabel
+                    for="current_password"
+                    value="Current Passcode"
+                    class="font-mono text-xs uppercase tracking-wider"
+                    style="color: var(--readout-text);"
                 />
+
+                <div class="relative mt-1">
+                    <KeyRound
+                        class="absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+                    />
+                    <Input
+                        id="current_password"
+                        ref="currentPasswordInput"
+                        v-model="form.current_password"
+                        type="password"
+                        class="block w-full pl-9"
+                        autocomplete="current-password"
+                    />
+                </div>
 
                 <InputError
                     :message="form.errors.current_password"
@@ -56,16 +66,26 @@ const updatePassword = () => {
             </div>
 
             <div>
-                <InputLabel for="password" value="New Password" />
-
-                <Input
-                    id="password"
-                    ref="passwordInput"
-                    v-model="form.password"
-                    type="password"
-                    class="mt-1 block w-full"
-                    autocomplete="new-password"
+                <InputLabel
+                    for="password"
+                    value="New Passcode"
+                    class="font-mono text-xs uppercase tracking-wider"
+                    style="color: var(--readout-text);"
                 />
+
+                <div class="relative mt-1">
+                    <KeyRound
+                        class="absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+                    />
+                    <Input
+                        id="password"
+                        ref="passwordInput"
+                        v-model="form.password"
+                        type="password"
+                        class="block w-full pl-9"
+                        autocomplete="new-password"
+                    />
+                </div>
 
                 <InputError :message="form.errors.password" class="mt-2" />
             </div>
@@ -73,16 +93,23 @@ const updatePassword = () => {
             <div>
                 <InputLabel
                     for="password_confirmation"
-                    value="Confirm Password"
+                    value="Confirm Passcode"
+                    class="font-mono text-xs uppercase tracking-wider"
+                    style="color: var(--readout-text);"
                 />
 
-                <Input
-                    id="password_confirmation"
-                    v-model="form.password_confirmation"
-                    type="password"
-                    class="mt-1 block w-full"
-                    autocomplete="new-password"
-                />
+                <div class="relative mt-1">
+                    <KeyRound
+                        class="absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+                    />
+                    <Input
+                        id="password_confirmation"
+                        v-model="form.password_confirmation"
+                        type="password"
+                        class="block w-full pl-9"
+                        autocomplete="new-password"
+                    />
+                </div>
 
                 <InputError
                     :message="form.errors.password_confirmation"
@@ -91,7 +118,10 @@ const updatePassword = () => {
             </div>
 
             <div class="flex items-center gap-4">
-                <Button :disabled="form.processing">
+                <Button
+                    :disabled="form.processing"
+                    class="bg-signal text-ink hover:bg-signal/80"
+                >
                     <KeyRound class="size-4" />
                     Save
                 </Button>
