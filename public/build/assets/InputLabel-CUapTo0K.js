@@ -1,0 +1,1 @@
+import{o as t,c as e,t as o,p as n}from"./app-BiYMwW16.js";const l={class:"block text-sm font-medium text-gray-700 dark:text-gray-300"},r={key:0},c={key:1},i={__name:"InputLabel",props:{value:{type:String}},setup(a){return(s,p)=>(t(),e("label",l,[a.value?(t(),e("span",r,o(a.value),1)):(t(),e("span",c,[n(s.$slots,"default")]))]))}};export{i as _};
