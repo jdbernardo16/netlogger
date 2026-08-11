@@ -61,6 +61,7 @@ class SessionController extends Controller
             ],
             'checkins' => $session->checkins()
                 ->orderBy('checked_in_at')
+                ->orderBy('id')
                 ->get()
                 ->map(fn (Checkin $checkin) => [
                     'id' => $checkin->id,

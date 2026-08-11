@@ -65,7 +65,7 @@ class CheckinService
     {
         return DB::transaction(function () use ($session, $data) {
             $entry = DatabaseEntry::create([
-                'callsign' => strtoupper($data['callsign']),
+                'callsign' => strtoupper(trim($data['callsign'])),
                 'name' => $data['name'] ?? null,
                 'location' => $data['location'] ?? null,
                 'group_affiliation' => $data['group_affiliation'] ?? null,

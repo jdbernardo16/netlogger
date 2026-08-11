@@ -13,6 +13,7 @@ Route::get('/approval', fn () => Inertia::render('ApprovalNotice'))
 
 Route::middleware(['auth', 'approved'])->group(function () {
     Route::get('/', [SessionController::class, 'index'])->name('dashboard');
+    Route::get('/design-system', \App\Http\Controllers\DesignSystemController::class)->name('design-system');
     Route::post('/sessions', [SessionController::class, 'store'])->name('sessions.store');
     Route::post('/sessions/{session}/end', [SessionController::class, 'end'])->name('sessions.end');
     Route::get('/sessions/{session}', [SessionController::class, 'show'])->name('sessions.show');

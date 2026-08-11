@@ -391,7 +391,6 @@ onBeforeUnmount(() => {
                                             <Checkbox
                                                 :model-value="checkin.acknowledged"
                                                 :aria-label="`Acknowledge ${checkin.callsign}`"
-                                                :disabled="!is_live"
                                                 @update:model-value="toggleAck(checkin, $event)"
                                             />
                                         </TableCell>

@@ -1,11 +1,13 @@
 <script setup>
 import { computed } from 'vue';
-import { usePage } from '@inertiajs/vue3';
+import { router, usePage } from '@inertiajs/vue3';
 import GuestLayout from '@/Layouts/GuestLayout.vue';
+import PrimaryButton from '@/Components/PrimaryButton.vue';
 
 const page = usePage();
 const status = computed(() => page.props.auth.user.status);
 const rejected = computed(() => status.value === 'rejected');
+const logout = () => router.post(route('logout'));
 </script>
 
 <template>
@@ -22,6 +24,7 @@ const rejected = computed(() => status.value === 'rejected');
                         : 'Your account is pending administrator approval. You will be able to use the app once approved.'
                 }}
             </p>
+            <PrimaryButton class="mt-6" @click="logout">Log Out</PrimaryButton>
         </div>
     </GuestLayout>
 </template>

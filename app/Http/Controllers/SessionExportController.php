@@ -22,7 +22,7 @@ class SessionExportController extends Controller
 
             fputcsv($out, ['CALLSIGN', 'NAME', 'LOCATION', 'GROUP AFFILIATION', 'ACKNOWLEDGED', 'TIME'], ',', '"', '\\', "\r\n");
 
-            foreach ($session->checkins()->orderBy('checked_in_at')->cursor() as $checkin) {
+            foreach ($session->checkins()->orderBy('checked_in_at')->orderBy('id')->cursor() as $checkin) {
                 fputcsv($out, [
                     $sanitize($checkin->callsign),
                     $sanitize($checkin->name),
@@ -49,6 +49,7 @@ class SessionExportController extends Controller
             ],
             'checkins' => $session->checkins()
                 ->orderBy('checked_in_at')
+                ->orderBy('id')
                 ->get()
                 ->map(fn (Checkin $checkin) => [
                     'id' => $checkin->id,
