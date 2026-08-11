@@ -386,6 +386,16 @@ onBeforeUnmount(() => {
                                 v-if="is_live"
                                 class="hidden sm:flex"
                             />
+                            <Badge
+                                v-if="is_live"
+                                class="bg-online text-white dark:bg-online"
+                            >
+                                <span
+                                    class="mr-1 inline-block size-2 animate-pulse rounded-full bg-white"
+                                />
+                                LIVE
+                            </Badge>
+                            <Badge v-else variant="secondary">ENDED</Badge>
                         </div>
                         <p class="mt-1 text-sm text-muted-foreground">
                             <span
@@ -423,12 +433,12 @@ onBeforeUnmount(() => {
                         </p>
                     </div>
                     <div class="flex flex-col items-end gap-3">
-                        <div class="flex items-center space-x-2">
+                        <div class="flex items-center space-x-2 w-full">
                             <div
-                                class="flex flex-col items-end rounded-lg border border-brand/30 bg-brand/5 px-3 py-1.5 dark:bg-brand/10"
+                                class="flex flex-col items-center rounded-lg border border-brand/30 bg-brand/5 px-3 py-1.5 dark:bg-brand/10 w-full"
                             >
                                 <span
-                                    class="font-display text-2xl font-bold leading-none tabular-nums text-ink dark:text-white"
+                                    class="font-display text-3xl font-bold leading-none tabular-nums text-ink dark:text-white"
                                 >
                                     {{ clockText }}
                                 </span>
@@ -438,16 +448,6 @@ onBeforeUnmount(() => {
                                     {{ clockDate }}
                                 </span>
                             </div>
-                            <Badge
-                                v-if="is_live"
-                                class="bg-online text-white dark:bg-online"
-                            >
-                                <span
-                                    class="mr-1 inline-block size-2 animate-pulse rounded-full bg-white"
-                                />
-                                LIVE
-                            </Badge>
-                            <Badge v-else variant="secondary">ENDED</Badge>
                         </div>
                         <div
                             class="flex flex-wrap items-center justify-end gap-2"
