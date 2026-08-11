@@ -92,8 +92,8 @@ const deleteEntry = () => {
         <div class="py-12">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div class="flex items-center justify-between">
-                    <h2 class="text-2xl font-semibold text-foreground">Station Database</h2>
-                    <Button v-if="isAdmin" @click="openCreate">
+                    <h2 class="font-display text-2xl font-bold uppercase tracking-widest text-white">Station Database</h2>
+                    <Button v-if="isAdmin" class="bg-signal text-ink hover:bg-signal/80" @click="openCreate">
                         <Plus class="size-4" />
                         Add Entry
                     </Button>
@@ -112,12 +112,12 @@ const deleteEntry = () => {
                 <Card v-if="showForm" class="mt-4">
                     <CardContent>
                         <form @submit.prevent="submit" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-                            <Input v-model="form.callsign" placeholder="Callsign *" required class="uppercase" />
-                            <Input v-model="form.name" placeholder="Name" class="uppercase" />
-                            <Input v-model="form.location" placeholder="Location" class="uppercase" />
-                            <Input v-model="form.group_affiliation" placeholder="Group" class="uppercase" />
+                            <Input v-model="form.callsign" placeholder="Callsign *" required class="uppercase bg-[oklch(0.14_0.01_264)]" />
+                            <Input v-model="form.name" placeholder="Name" class="uppercase bg-[oklch(0.14_0.01_264)]" />
+                            <Input v-model="form.location" placeholder="Location" class="uppercase bg-[oklch(0.14_0.01_264)]" />
+                            <Input v-model="form.group_affiliation" placeholder="Group" class="uppercase bg-[oklch(0.14_0.01_264)]" />
                             <div class="flex gap-2">
-                                <Button type="submit" :disabled="form.processing">
+                                <Button type="submit" class="bg-signal text-ink hover:bg-signal/80" :disabled="form.processing">
                                     Save
                                 </Button>
                                 <Button type="button" variant="ghost" @click="showForm = false">

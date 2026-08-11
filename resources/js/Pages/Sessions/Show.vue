@@ -383,7 +383,7 @@ onBeforeUnmount(() => {
                 >
                     <div>
                         <h1
-                            class="font-display text-2xl font-bold text-ink dark:text-white sm:text-3xl"
+                            class="font-display text-2xl font-bold uppercase tracking-widest text-ink dark:text-white sm:text-3xl"
                         >
                             {{ session.name }}
                         </h1>
@@ -542,7 +542,8 @@ onBeforeUnmount(() => {
                             <div class="relative">
                                 <label
                                     for="callsign-search"
-                                    class="mb-1 block text-sm font-medium text-muted-foreground"
+                                    class="mb-1 block font-mono text-xs uppercase tracking-wider"
+                                    style="color: var(--readout-text);"
                                     >Callsign</label
                                 >
                                 <Input
@@ -550,7 +551,7 @@ onBeforeUnmount(() => {
                                     v-model="searchQuery"
                                     placeholder="Search callsign or name…"
                                     autocomplete="off"
-                                    class="h-10 font-mono text-base uppercase"
+                                    class="h-10 font-mono text-base uppercase bg-[oklch(0.14_0.01_264)]"
                                     @input="onSearch"
                                     @focus="onFocus"
                                     @blur="onBlur"
@@ -608,7 +609,8 @@ onBeforeUnmount(() => {
                                 >
                                     <div>
                                         <dt
-                                            class="text-xs uppercase tracking-wide text-muted-foreground"
+                                            class="font-mono text-xs uppercase tracking-wider"
+                                            style="color: var(--readout-text);"
                                         >
                                             Name
                                         </dt>
@@ -620,7 +622,8 @@ onBeforeUnmount(() => {
                                     </div>
                                     <div>
                                         <dt
-                                            class="text-xs uppercase tracking-wide text-muted-foreground"
+                                            class="font-mono text-xs uppercase tracking-wider"
+                                            style="color: var(--readout-text);"
                                         >
                                             Group
                                         </dt>
@@ -635,7 +638,8 @@ onBeforeUnmount(() => {
                                     </div>
                                     <div class="sm:col-span-2">
                                         <dt
-                                            class="text-xs uppercase tracking-wide text-muted-foreground"
+                                            class="font-mono text-xs uppercase tracking-wider"
+                                            style="color: var(--readout-text);"
                                         >
                                             Location
                                         </dt>
@@ -661,44 +665,48 @@ onBeforeUnmount(() => {
                                     <div>
                                         <label
                                             for="quick-callsign"
-                                            class="mb-1 block text-sm font-medium text-muted-foreground"
+                                            class="mb-1 block font-mono text-xs uppercase tracking-wider"
+                                            style="color: var(--readout-text);"
                                             >Callsign</label
                                         >
                                         <Input
                                             id="quick-callsign"
                                             v-model="quickForm.callsign"
                                             disabled
-                                            class="h-9 font-mono uppercase"
+                                            class="h-9 font-mono uppercase bg-[oklch(0.14_0.01_264)]"
                                         />
                                     </div>
                                     <div>
                                         <label
                                             for="quick-name"
-                                            class="mb-1 block text-sm font-medium text-muted-foreground"
+                                            class="mb-1 block font-mono text-xs uppercase tracking-wider"
+                                            style="color: var(--readout-text);"
                                             >Name</label
                                         >
                                         <Input
                                             id="quick-name"
                                             v-model="quickForm.name"
-                                            class="h-9"
+                                            class="h-9 bg-[oklch(0.14_0.01_264)]"
                                         />
                                     </div>
                                     <div>
                                         <label
                                             for="quick-location"
-                                            class="mb-1 block text-sm font-medium text-muted-foreground"
+                                            class="mb-1 block font-mono text-xs uppercase tracking-wider"
+                                            style="color: var(--readout-text);"
                                             >Location</label
                                         >
                                         <Input
                                             id="quick-location"
                                             v-model="quickForm.location"
-                                            class="h-9"
+                                            class="h-9 bg-[oklch(0.14_0.01_264)]"
                                         />
                                     </div>
                                     <div>
                                         <label
                                             for="quick-group"
-                                            class="mb-1 block text-sm font-medium text-muted-foreground"
+                                            class="mb-1 block font-mono text-xs uppercase tracking-wider"
+                                            style="color: var(--readout-text);"
                                             >Group Affiliation</label
                                         >
                                         <Input
@@ -706,7 +714,7 @@ onBeforeUnmount(() => {
                                             v-model="
                                                 quickForm.group_affiliation
                                             "
-                                            class="h-9"
+                                            class="h-9 bg-[oklch(0.14_0.01_264)]"
                                         />
                                     </div>
                                     <div class="flex flex-wrap gap-2 pt-1">
@@ -735,7 +743,7 @@ onBeforeUnmount(() => {
 
                             <div class="flex gap-2 pt-1">
                                 <Button
-                                    class="h-11 flex-1 bg-brand text-white hover:bg-brand/90 dark:bg-brand dark:text-white dark:hover:bg-brand/90"
+                                    class="h-11 flex-1 bg-signal text-ink hover:bg-signal/80"
                                     size="lg"
                                     :disabled="checkingIn || !is_live"
                                     @click="logCheckin()"

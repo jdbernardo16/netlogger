@@ -55,14 +55,14 @@ const submit = () => {
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div class="flex flex-wrap items-center justify-between gap-4">
                     <div>
-                        <h2 class="font-display text-2xl font-bold text-foreground">
+                        <h2 class="font-display text-2xl font-bold uppercase tracking-widest text-white">
                             Netcall Sessions
                         </h2>
                         <p class="mt-1 text-sm text-muted-foreground">
                             Live and past netcall sessions.
                         </p>
                     </div>
-                    <Button size="lg" @click="showModal = true">
+                    <Button size="lg" class="bg-signal text-ink hover:bg-signal/80" @click="showModal = true">
                         <Radio class="size-4" />
                         Start Netcall
                     </Button>
@@ -171,25 +171,27 @@ const submit = () => {
                 </DialogHeader>
                 <form @submit.prevent="submit" class="space-y-4">
                     <div class="space-y-1.5">
-                        <Label for="session-name">Session Name</Label>
+                        <Label for="session-name" class="font-mono text-xs uppercase tracking-wider" style="color: var(--readout-text);">Session Name</Label>
                         <Input
                             id="session-name"
                             v-model="form.name"
                             type="text"
                             required
+                            class="bg-[oklch(0.14_0.01_264)]"
                         />
                     </div>
                     <div class="space-y-1.5">
-                        <Label for="session-frequency">Frequency (MHz)</Label>
+                        <Label for="session-frequency" class="font-mono text-xs uppercase tracking-wider" style="color: var(--readout-text);">Frequency (MHz)</Label>
                         <Input
                             id="session-frequency"
                             v-model="form.frequency"
                             type="text"
+                            class="bg-[oklch(0.14_0.01_264)]"
                         />
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                         <div class="space-y-1.5">
-                            <Label for="session-callsign"
+                            <Label for="session-callsign" class="font-mono text-xs uppercase tracking-wider" style="color: var(--readout-text);"
                                 >Controller Callsign</Label
                             >
                             <Input
@@ -197,11 +199,11 @@ const submit = () => {
                                 v-model="form.controller_callsign"
                                 type="text"
                                 required
-                                class="font-mono uppercase"
+                                class="font-mono uppercase bg-[oklch(0.14_0.01_264)]"
                             />
                         </div>
                         <div class="space-y-1.5">
-                            <Label for="session-controller-name"
+                            <Label for="session-controller-name" class="font-mono text-xs uppercase tracking-wider" style="color: var(--readout-text);"
                                 >Controller Name</Label
                             >
                             <Input
@@ -209,16 +211,17 @@ const submit = () => {
                                 v-model="form.controller_name"
                                 type="text"
                                 required
+                                class="bg-[oklch(0.14_0.01_264)]"
                             />
                         </div>
                     </div>
                     <div class="space-y-1.5">
-                        <Label for="session-notes">Notes</Label>
+                        <Label for="session-notes" class="font-mono text-xs uppercase tracking-wider" style="color: var(--readout-text);">Notes</Label>
                         <textarea
                             id="session-notes"
                             v-model="form.notes"
                             rows="3"
-                            class="dark:bg-input/30 border-input focus-visible:border-ring focus-visible:ring-ring/50 min-h-20 w-full rounded-lg border bg-transparent px-2.5 py-2 text-sm outline-none transition-colors placeholder:text-muted-foreground focus-visible:ring-3"
+                            class="dark:bg-input/30 border-input focus-visible:border-ring focus-visible:ring-ring/50 min-h-20 w-full rounded-lg border bg-[oklch(0.14_0.01_264)] px-2.5 py-2 text-sm outline-none transition-colors placeholder:text-muted-foreground focus-visible:ring-3"
                         ></textarea>
                     </div>
                     <DialogFooter>
@@ -228,7 +231,7 @@ const submit = () => {
                             @click="showModal = false"
                             >Cancel</Button
                         >
-                        <Button type="submit" :disabled="form.processing">
+                        <Button type="submit" class="bg-signal text-ink hover:bg-signal/80" :disabled="form.processing">
                             <Radio class="size-4" />
                             Start Session
                         </Button>

@@ -107,7 +107,7 @@ const userInitials = computed(() =>
                                             method="post"
                                             as="button"
                                         >
-                                            Log Out
+                                            Sign Off
                                         </DropdownLink>
                                     </template>
                                 </Dropdown>
@@ -213,7 +213,7 @@ const userInitials = computed(() =>
                                 method="post"
                                 as="button"
                             >
-                                Log Out
+                                Sign Off
                             </ResponsiveNavLink>
                         </div>
                     </div>
