@@ -4,7 +4,7 @@ import InputError from '@/Components/InputError.vue';
 import InputLabel from '@/Components/InputLabel.vue';
 import { Button } from '@/Components/ui/button';
 import { Input } from '@/Components/ui/input';
-import { Mail } from '@lucide/vue';
+import { Mail, Radio } from '@lucide/vue';
 import { Head, useForm } from '@inertiajs/vue3';
 
 defineProps({
@@ -26,9 +26,14 @@ const submit = () => {
     <GuestLayout>
         <Head title="Forgot Password" />
 
+        <!-- Page heading -->
+        <h1 class="mb-6 text-center font-display text-2xl font-semibold uppercase tracking-widest text-white">
+            Passcode Recovery
+        </h1>
+
         <div class="mb-4 text-sm text-muted-foreground">
-            Forgot your password? No problem. Just let us know your email
-            address and we will email you a password reset link that will allow
+            Forgot your passcode? No problem. Just let us know your callsign or
+            email address and we will send you a passcode reset link that will allow
             you to choose a new one.
         </div>
 
@@ -41,17 +46,28 @@ const submit = () => {
 
         <form @submit.prevent="submit">
             <div>
-                <InputLabel for="email" value="Email" />
-
-                <Input
-                    id="email"
-                    type="email"
-                    class="mt-1 block w-full"
-                    v-model="form.email"
-                    required
-                    autofocus
-                    autocomplete="username"
+                <InputLabel
+                    for="email"
+                    value="Callsign / Email"
+                    class="font-mono text-xs uppercase tracking-wider"
+                    style="color: var(--readout-text);"
                 />
+
+                <div class="relative mt-1">
+                    <Radio
+                        class="absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+                    />
+                    <Input
+                        id="email"
+                        type="email"
+                        class="block w-full bg-[oklch(0.14_0.01_264)] pl-9"
+                        v-model="form.email"
+                        required
+                        autofocus
+                        autocomplete="username"
+                        placeholder="Enter callsign or email"
+                    />
+                </div>
 
                 <InputError class="mt-2" :message="form.errors.email" />
             </div>
@@ -59,11 +75,16 @@ const submit = () => {
             <div class="mt-6">
                 <Button
                     type="submit"
-                    class="w-full"
+                    class="w-full ptt-button bg-signal font-display text-sm font-medium uppercase tracking-wide text-ink hover:bg-signal/80"
+                    :class="[
+                        form.processing
+                            ? 'animate-pulse'
+                            : '',
+                    ]"
                     :disabled="form.processing"
                 >
                     <Mail class="size-4" />
-                    Email Password Reset Link
+                    {{ form.processing ? 'Transmitting...' : 'Send Reset Link' }}
                 </Button>
             </div>
         </form>

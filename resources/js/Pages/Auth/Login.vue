@@ -140,9 +140,9 @@ const submit = () => {
         <!-- Register link -->
         <p class="mt-6 border-t border-border pt-4 text-center text-sm text-muted-foreground">
             Not licensed?
-            <Link
+                <Link
                 :href="route('register')"
-                class="rounded-md font-semibold text-brand underline hover:text-brand/80 focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2"
+                class="rounded-md font-semibold text-signal underline hover:text-signal/80 focus:outline-none focus:ring-2 focus:ring-signal focus:ring-offset-2"
             >
                 Register your callsign
             </Link>

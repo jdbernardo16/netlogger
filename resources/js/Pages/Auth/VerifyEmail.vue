@@ -26,6 +26,11 @@ const verificationLinkSent = computed(
     <GuestLayout>
         <Head title="Email Verification" />
 
+        <!-- Page heading -->
+        <h1 class="mb-6 text-center font-display text-2xl font-semibold uppercase tracking-widest text-white">
+            Verify Station
+        </h1>
+
         <div class="mb-4 text-sm text-muted-foreground">
             Thanks for signing up! Before getting started, could you verify your
             email address by clicking on the link we just emailed to you? If you
@@ -44,9 +49,15 @@ const verificationLinkSent = computed(
             <div class="mt-4 flex items-center justify-between gap-3">
                 <Button
                     :disabled="form.processing"
+                    class="ptt-button bg-signal font-display text-sm font-medium uppercase tracking-wide text-ink hover:bg-signal/80"
+                    :class="[
+                        form.processing
+                            ? 'animate-pulse'
+                            : '',
+                    ]"
                 >
                     <MailCheck class="size-4" />
-                    Resend Verification Email
+                    {{ form.processing ? 'Transmitting...' : 'Resend Link' }}
                 </Button>
 
                 <Button variant="ghost" as-child>
@@ -56,7 +67,7 @@ const verificationLinkSent = computed(
                         class="gap-1.5"
                     >
                         <LogOut class="size-4" />
-                        Log Out
+                        Sign Off
                     </Link>
                 </Button>
             </div>
