@@ -1,6 +1,20 @@
 <script setup>
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import Pagination from '@/Components/Pagination.vue';
+import ConfirmDialog from '@/Components/ConfirmDialog.vue';
+import InputError from '@/Components/InputError.vue';
+import { Button } from '@/Components/ui/button';
+import { Card, CardContent } from '@/Components/ui/card';
+import { Input } from '@/Components/ui/input';
+import {
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+} from '@/Components/ui/table';
+import { Pencil, Plus, Search, Trash2 } from '@lucide/vue';
 import { router, useForm, usePage } from '@inertiajs/vue3';
 import { ref, watch } from 'vue';
 
@@ -48,10 +62,28 @@ const submit = () => {
     }
 };
 
+const showDeleteConfirm = ref(false);
+const pendingDelete = ref(null);
+const deleting = ref(false);
+
 const remove = (entry) => {
-    if (confirm(`Delete ${entry.callsign}?`)) {
-        router.delete(`/database/${entry.id}`);
-    }
+    pendingDelete.value = entry;
+    showDeleteConfirm.value = true;
+};
+
+const deleteEntry = () => {
+    deleting.value = true;
+    router.delete(`/database/${pendingDelete.value.id}`, {
+        preserveScroll: true,
+        onSuccess: () => {
+            showDeleteConfirm.value = false;
+            pendingDelete.value = null;
+            deleting.value = false;
+        },
+        onError: () => {
+            deleting.value = false;
+        },
+    });
 };
 </script>
 
@@ -60,71 +92,93 @@ const remove = (entry) => {
         <div class="py-12">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div class="flex items-center justify-between">
-                    <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100">Station Database</h2>
-                    <button v-if="isAdmin" @click="openCreate"
-                        class="rounded-md bg-brand px-4 py-2 text-sm text-white hover:bg-brand/90">
+                    <h2 class="text-2xl font-semibold text-foreground">Station Database</h2>
+                    <Button v-if="isAdmin" @click="openCreate">
+                        <Plus class="size-4" />
                         Add Entry
-                    </button>
+                    </Button>
                 </div>
 
-                <div class="mt-4">
-                    <input v-model="q" type="search" placeholder="Search callsign, name, location, group..."
-                        class="w-full rounded-md border-gray-300 shadow-sm focus:border-brand focus:ring-brand dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100" />
+                <div class="relative mt-4">
+                    <Search class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                    <Input
+                        v-model="q"
+                        type="search"
+                        placeholder="Search callsign, name, location, group..."
+                        class="pl-9"
+                    />
                 </div>
 
-                <div v-if="showForm" class="mt-4 rounded-lg bg-white p-4 shadow dark:bg-gray-800">
-                    <form @submit.prevent="submit" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-                        <input v-model="form.callsign" placeholder="Callsign *" required
-                            class="rounded-md border-gray-300 uppercase shadow-sm focus:border-brand focus:ring-brand dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100" />
-                        <input v-model="form.name" placeholder="Name"
-                            class="rounded-md border-gray-300 uppercase shadow-sm focus:border-brand focus:ring-brand dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100" />
-                        <input v-model="form.location" placeholder="Location"
-                            class="rounded-md border-gray-300 uppercase shadow-sm focus:border-brand focus:ring-brand dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100" />
-                        <input v-model="form.group_affiliation" placeholder="Group"
-                            class="rounded-md border-gray-300 uppercase shadow-sm focus:border-brand focus:ring-brand dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100" />
-                        <div class="flex gap-2">
-                            <button type="submit" :disabled="form.processing" class="rounded-md bg-brand px-4 py-2 text-sm text-white hover:bg-brand/90 disabled:opacity-50">
-                                Save
-                            </button>
-                            <button type="button" @click="showForm = false"
-                                class="rounded-md bg-gray-500 px-4 py-2 text-sm text-white hover:bg-gray-400">
-                                Cancel
-                            </button>
-                        </div>
-                    </form>
-                    <p v-if="form.errors.callsign" class="mt-2 text-sm text-red-600">{{ form.errors.callsign }}</p>
-                </div>
+                <Card v-if="showForm" class="mt-4">
+                    <CardContent>
+                        <form @submit.prevent="submit" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+                            <Input v-model="form.callsign" placeholder="Callsign *" required class="uppercase" />
+                            <Input v-model="form.name" placeholder="Name" class="uppercase" />
+                            <Input v-model="form.location" placeholder="Location" class="uppercase" />
+                            <Input v-model="form.group_affiliation" placeholder="Group" class="uppercase" />
+                            <div class="flex gap-2">
+                                <Button type="submit" :disabled="form.processing">
+                                    Save
+                                </Button>
+                                <Button type="button" variant="ghost" @click="showForm = false">
+                                    Cancel
+                                </Button>
+                            </div>
+                        </form>
+                        <InputError :message="form.errors.callsign" class="mt-2" />
+                    </CardContent>
+                </Card>
 
-                <div class="mt-6 overflow-hidden bg-white shadow-sm dark:bg-gray-800 sm:rounded-lg">
-                    <table class="min-w-full divide-y divide-gray-200 text-sm dark:divide-gray-700">
-                        <thead class="bg-gray-50 dark:bg-gray-700">
-                            <tr>
-                                <th scope="col" class="px-4 py-3 text-left">Callsign</th>
-                                <th scope="col" class="px-4 py-3 text-left">Name</th>
-                                <th scope="col" class="px-4 py-3 text-left">Location</th>
-                                <th scope="col" class="px-4 py-3 text-left">Group</th>
-                                <th v-if="isAdmin" scope="col" class="px-4 py-3 text-left">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
-                            <tr v-for="entry in entries.data" :key="entry.id">
-                                <td class="px-4 py-2 font-mono font-semibold">{{ entry.callsign }}</td>
-                                <td class="px-4 py-2">{{ entry.name }}</td>
-                                <td class="px-4 py-2">{{ entry.location }}</td>
-                                <td class="px-4 py-2">{{ entry.group_affiliation }}</td>
-                                <td v-if="isAdmin" class="px-4 py-2">
-                                    <button type="button" @click="openEdit(entry)" class="mr-2 text-brand hover:underline">Edit</button>
-                                    <button type="button" @click="remove(entry)" class="text-danger hover:underline">Delete</button>
-                                </td>
-                            </tr>
-                            <tr v-if="entries.data.length === 0">
-                                <td :colspan="isAdmin ? 5 : 4" class="px-4 py-8 text-center text-gray-500">No entries found.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                    <Pagination :links="entries.links" />
-                </div>
+                <Card class="mt-6">
+                    <CardContent class="p-0">
+                        <Table>
+                            <TableHeader>
+                                <TableRow>
+                                    <TableHead class="uppercase text-xs tracking-wide text-muted-foreground">Callsign</TableHead>
+                                    <TableHead class="uppercase text-xs tracking-wide text-muted-foreground">Name</TableHead>
+                                    <TableHead class="uppercase text-xs tracking-wide text-muted-foreground">Location</TableHead>
+                                    <TableHead class="uppercase text-xs tracking-wide text-muted-foreground">Group</TableHead>
+                                    <TableHead v-if="isAdmin" class="uppercase text-xs tracking-wide text-muted-foreground">Actions</TableHead>
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                <TableRow v-for="entry in entries.data" :key="entry.id" class="hover:bg-muted">
+                                    <TableCell class="py-2 font-mono font-semibold">{{ entry.callsign }}</TableCell>
+                                    <TableCell class="py-2">{{ entry.name }}</TableCell>
+                                    <TableCell class="py-2">{{ entry.location }}</TableCell>
+                                    <TableCell class="py-2">{{ entry.group_affiliation }}</TableCell>
+                                    <TableCell v-if="isAdmin" class="py-2">
+                                        <div class="flex items-center gap-1">
+                                            <Button variant="ghost" size="icon-sm" class="text-muted-foreground hover:text-primary" title="Edit entry" aria-label="Edit entry" @click="openEdit(entry)">
+                                                <Pencil class="size-4" />
+                                            </Button>
+                                            <Button variant="ghost" size="icon-sm" class="text-muted-foreground hover:text-destructive" title="Delete entry" aria-label="Delete entry" @click="remove(entry)">
+                                                <Trash2 class="size-4" />
+                                            </Button>
+                                        </div>
+                                    </TableCell>
+                                </TableRow>
+                                <TableRow v-if="entries.data.length === 0" class="hover:bg-transparent">
+                                    <TableCell :colspan="isAdmin ? 5 : 4" class="py-8 text-center text-muted-foreground">
+                                        No entries found.
+                                    </TableCell>
+                                </TableRow>
+                            </TableBody>
+                        </Table>
+                        <Pagination :links="entries.links" />
+                    </CardContent>
+                </Card>
             </div>
         </div>
+
+        <ConfirmDialog
+            v-model:open="showDeleteConfirm"
+            :title="`Delete ${pendingDelete?.callsign}?`"
+            description="This entry will be permanently removed from the database."
+            confirm-label="Delete"
+            variant="danger"
+            :loading="deleting"
+            @confirm="deleteEntry"
+        />
     </AuthenticatedLayout>
 </template>

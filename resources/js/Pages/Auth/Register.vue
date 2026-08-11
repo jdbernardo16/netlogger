@@ -2,8 +2,9 @@
 import GuestLayout from '@/Layouts/GuestLayout.vue';
 import InputError from '@/Components/InputError.vue';
 import InputLabel from '@/Components/InputLabel.vue';
-import PrimaryButton from '@/Components/PrimaryButton.vue';
-import TextInput from '@/Components/TextInput.vue';
+import { Button } from '@/Components/ui/button';
+import { Input } from '@/Components/ui/input';
+import { UserPlus } from '@lucide/vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 
 const form = useForm({
@@ -31,7 +32,7 @@ const submit = () => {
             <div>
                 <InputLabel for="name" value="Name" />
 
-                <TextInput
+                <Input
                     id="name"
                     type="text"
                     class="mt-1 block w-full"
@@ -46,7 +47,7 @@ const submit = () => {
             <div class="mt-4">
                 <InputLabel for="callsign" value="Callsign" />
 
-                <TextInput
+                <Input
                     id="callsign"
                     type="text"
                     class="mt-1 block w-full uppercase"
@@ -62,7 +63,7 @@ const submit = () => {
             <div class="mt-4">
                 <InputLabel for="location" value="Location" />
 
-                <TextInput
+                <Input
                     id="location"
                     type="text"
                     class="mt-1 block w-full uppercase"
@@ -77,7 +78,7 @@ const submit = () => {
             <div class="mt-4">
                 <InputLabel for="group_affiliation" value="Group Affiliation" />
 
-                <TextInput
+                <Input
                     id="group_affiliation"
                     type="text"
                     class="mt-1 block w-full uppercase"
@@ -92,7 +93,7 @@ const submit = () => {
             <div class="mt-4">
                 <InputLabel for="email" value="Email" />
 
-                <TextInput
+                <Input
                     id="email"
                     type="email"
                     class="mt-1 block w-full"
@@ -107,7 +108,7 @@ const submit = () => {
             <div class="mt-4">
                 <InputLabel for="password" value="Password" />
 
-                <TextInput
+                <Input
                     id="password"
                     type="password"
                     class="mt-1 block w-full"
@@ -125,7 +126,7 @@ const submit = () => {
                     value="Confirm Password"
                 />
 
-                <TextInput
+                <Input
                     id="password_confirmation"
                     type="password"
                     class="mt-1 block w-full"
@@ -143,18 +144,21 @@ const submit = () => {
             <div class="mt-4 flex items-center justify-end">
                 <Link
                     :href="route('login')"
-                    class="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2"
+                    class="rounded-md text-sm text-muted-foreground underline hover:text-foreground focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2"
                 >
                     Already registered?
                 </Link>
+            </div>
 
-                <PrimaryButton
-                    class="ms-4"
-                    :class="{ 'opacity-25': form.processing }"
+            <div class="mt-4">
+                <Button
+                    type="submit"
+                    class="w-full"
                     :disabled="form.processing"
                 >
+                    <UserPlus class="size-4" />
                     Register
-                </PrimaryButton>
+                </Button>
             </div>
         </form>
     </GuestLayout>

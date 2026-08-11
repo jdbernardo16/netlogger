@@ -146,7 +146,18 @@
         @apply border-border outline-ring/50;
     }
     body {
-        @apply bg-canvas text-ink antialiased;
+        @apply bg-background text-foreground antialiased;
         @apply font-sans;
+    }
+    button:not(:disabled),
+    [role='button']:not([aria-disabled='true']),
+    a,
+    select:not(:disabled),
+    summary,
+    label[for],
+    input[type='checkbox']:not(:disabled),
+    input[type='radio']:not(:disabled),
+    input[type='range']:not(:disabled) {
+        cursor: pointer;
     }
 }

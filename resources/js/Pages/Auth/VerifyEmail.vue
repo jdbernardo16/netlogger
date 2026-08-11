@@ -1,7 +1,8 @@
 <script setup>
 import { computed } from 'vue';
 import GuestLayout from '@/Layouts/GuestLayout.vue';
-import PrimaryButton from '@/Components/PrimaryButton.vue';
+import { Button } from '@/Components/ui/button';
+import { LogOut, MailCheck } from '@lucide/vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 
 const props = defineProps({
@@ -25,14 +26,14 @@ const verificationLinkSent = computed(
     <GuestLayout>
         <Head title="Email Verification" />
 
-        <div class="mb-4 text-sm text-gray-600">
+        <div class="mb-4 text-sm text-muted-foreground">
             Thanks for signing up! Before getting started, could you verify your
             email address by clicking on the link we just emailed to you? If you
             didn't receive the email, we will gladly send you another.
         </div>
 
         <div
-            class="mb-4 text-sm font-medium text-green-600"
+            class="mb-4 text-sm font-medium text-success"
             v-if="verificationLinkSent"
         >
             A new verification link has been sent to the email address you
@@ -40,21 +41,24 @@ const verificationLinkSent = computed(
         </div>
 
         <form @submit.prevent="submit">
-            <div class="mt-4 flex items-center justify-between">
-                <PrimaryButton
-                    :class="{ 'opacity-25': form.processing }"
+            <div class="mt-4 flex items-center justify-between gap-3">
+                <Button
                     :disabled="form.processing"
                 >
+                    <MailCheck class="size-4" />
                     Resend Verification Email
-                </PrimaryButton>
+                </Button>
 
-                <Link
-                    :href="route('logout')"
-                    method="post"
-                    as="button"
-                    class="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2"
-                    >Log Out</Link
-                >
+                <Button variant="ghost" as-child>
+                    <Link
+                        :href="route('logout')"
+                        method="post"
+                        class="gap-1.5"
+                    >
+                        <LogOut class="size-4" />
+                        Log Out
+                    </Link>
+                </Button>
             </div>
         </form>
     </GuestLayout>

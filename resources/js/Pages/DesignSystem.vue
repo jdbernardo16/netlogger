@@ -1,5 +1,6 @@
 <script setup>
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
+import ConfirmDialog from '@/Components/ConfirmDialog.vue';
 import { Badge } from '@/Components/ui/badge';
 import { Button } from '@/Components/ui/button';
 import {
@@ -7,9 +8,36 @@ import {
 } from '@/Components/ui/card';
 import { Checkbox } from '@/Components/ui/checkbox';
 import { Input } from '@/Components/ui/input';
+import { Separator } from '@/Components/ui/separator';
 import {
     Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
 } from '@/Components/ui/table';
+import {
+    Check, Download, Eye, Pencil, Trash2, TriangleAlert, X,
+} from '@lucide/vue';
+import { onBeforeUnmount, ref, watch } from 'vue';
+
+const demoOpen = ref(false);
+const demoDeleting = ref(false);
+let demoDeleteTimer = null;
+
+const runDemoDelete = () => {
+    demoDeleting.value = true;
+
+    demoDeleteTimer = setTimeout(() => {
+        demoDeleting.value = false;
+        demoOpen.value = false;
+    }, 1200);
+};
+
+watch(demoOpen, (open) => {
+    if (!open) {
+        clearTimeout(demoDeleteTimer);
+        demoDeleting.value = false;
+    }
+});
+
+onBeforeUnmount(() => clearTimeout(demoDeleteTimer));
 
 const tokens = [
     { name: 'Brand', oklch: 'oklch(0.3768 0.2429 266.17)', hex: '#1012BF', class: 'bg-brand' },
@@ -136,6 +164,78 @@ const checkins = [
                             </Table>
                         </CardContent>
                     </Card>
+                </section>
+
+                <section class="space-y-4">
+                    <h2 class="font-display text-xl font-semibold text-ink dark:text-white">Icon Buttons</h2>
+                    <Card>
+                        <CardContent class="flex flex-wrap items-center gap-3">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <Button variant="ghost" size="icon" title="Ghost icon">
+                                    <Trash2 class="size-4" />
+                                </Button>
+                                <Button variant="ghost" size="icon-sm" title="Ghost icon-sm">
+                                    <Download class="size-4" />
+                                </Button>
+                                <Button variant="ghost" size="icon-xs" title="Ghost icon-xs">
+                                    <Check class="size-3" />
+                                </Button>
+                            </div>
+                            <Separator orientation="vertical" class="h-8" />
+                            <div class="flex flex-wrap items-center gap-2">
+                                <Button variant="outline" size="icon" title="Outline icon">
+                                    <Eye class="size-4" />
+                                </Button>
+                                <Button variant="outline" size="icon-sm" title="Outline icon-sm">
+                                    <Pencil class="size-4" />
+                                </Button>
+                                <Button variant="outline" size="icon-xs" title="Outline icon-xs">
+                                    <X class="size-3" />
+                                </Button>
+                            </div>
+                            <Separator orientation="vertical" class="h-8" />
+                            <div class="flex flex-wrap items-center gap-2">
+                                <Button variant="destructive" size="icon" title="Destructive icon">
+                                    <Trash2 class="size-4" />
+                                </Button>
+                                <Button variant="destructive" size="icon-sm" title="Destructive icon-sm">
+                                    <X class="size-4" />
+                                </Button>
+                                <Button variant="destructive" size="icon-xs" title="Destructive icon-xs">
+                                    <Trash2 class="size-3" />
+                                </Button>
+                            </div>
+                            <Separator orientation="vertical" class="h-8" />
+                            <Button>
+                                <Download class="size-4" />
+                                Export
+                            </Button>
+                        </CardContent>
+                    </Card>
+                </section>
+
+                <section class="space-y-4">
+                    <h2 class="font-display text-xl font-semibold text-ink dark:text-white">Confirm Dialog</h2>
+                    <Card>
+                        <CardContent class="flex flex-wrap items-center gap-3">
+                            <Button variant="destructive" @click="demoOpen = true">
+                                <TriangleAlert class="size-4" />
+                                Open confirm dialog
+                            </Button>
+                            <p class="text-sm text-muted-foreground">
+                                Danger variant with a 1.2s loading state demo. Dark mode toggles via the navbar toggle.
+                            </p>
+                        </CardContent>
+                    </Card>
+                    <ConfirmDialog
+                        v-model:open="demoOpen"
+                        title="Delete entry?"
+                        description="This action cannot be undone. The entry will be permanently removed from the database."
+                        confirm-label="Delete"
+                        variant="danger"
+                        :loading="demoDeleting"
+                        @confirm="runDemoDelete"
+                    />
                 </section>
             </div>
         </div>

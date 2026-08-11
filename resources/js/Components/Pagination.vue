@@ -10,7 +10,7 @@ defineProps({ links: Array });
             <div v-if="link.url" class="px-2 py-1 text-xs">
                 <Link class="text-brand hover:underline dark:text-brand" :href="link.url" v-html="link.label" />
             </div>
-            <div v-else class="px-2 py-1 text-xs text-gray-400" v-html="link.label" />
+            <div v-else class="px-2 py-1 text-xs text-gray-400 dark:text-gray-500" v-html="link.label" />
         </template>
     </div>
 </template>

@@ -51,7 +51,7 @@ window.addEventListener('afterprint', () => window.close());
 
 <style>
 @media print {
-    body { margin: 0; }
+    body { margin: 0; background: #fff; }
     tr { break-inside: avoid; }
 }
 </style>
