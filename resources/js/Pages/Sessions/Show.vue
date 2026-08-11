@@ -17,6 +17,7 @@ import {
     TableHeader,
     TableRow,
 } from "@/Components/ui/table";
+import SignalMeter from "@/Components/SignalMeter.vue";
 import {
     CheckCheck,
     Download,
@@ -382,11 +383,14 @@ onBeforeUnmount(() => {
                     class="flex flex-wrap items-start justify-between gap-4"
                 >
                     <div>
-                        <h1
-                            class="font-display text-2xl font-bold uppercase tracking-widest text-ink dark:text-white sm:text-3xl"
-                        >
-                            {{ session.name }}
-                        </h1>
+                        <div class="flex items-center gap-3">
+                            <h1
+                                class="font-display text-2xl font-bold uppercase tracking-widest text-ink dark:text-white sm:text-3xl"
+                            >
+                                {{ session.name }}
+                            </h1>
+                            <SignalMeter v-if="is_live" class="hidden sm:flex" />
+                        </div>
                         <p class="mt-1 text-sm text-muted-foreground">
                             <span
                                 v-if="session.frequency"
@@ -485,16 +489,17 @@ onBeforeUnmount(() => {
                 </header>
 
                 <div class="mt-8 grid grid-cols-2 gap-4 lg:max-w-xl">
-                    <Card>
+                    <Card class="control-panel-card">
                         <CardHeader
                             class="flex-row items-start justify-between space-y-0 pb-1"
                         >
                             <CardTitle
-                                class="text-sm font-medium text-muted-foreground"
+                                class="font-mono text-xs font-medium uppercase tracking-wider"
+                                style="color: var(--readout-text);"
                                 >Check-ins</CardTitle
                             >
                             <div
-                                class="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary"
+                                class="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary dark:bg-signal/10 dark:text-signal"
                             >
                                 <RadioTower class="size-4" />
                             </div>
@@ -507,16 +512,17 @@ onBeforeUnmount(() => {
                             </div>
                         </CardContent>
                     </Card>
-                    <Card>
+                    <Card class="control-panel-card">
                         <CardHeader
                             class="flex-row items-start justify-between space-y-0 pb-1"
                         >
                             <CardTitle
-                                class="text-sm font-medium text-muted-foreground"
+                                class="font-mono text-xs font-medium uppercase tracking-wider"
+                                style="color: var(--readout-text);"
                                 >Acknowledged</CardTitle
                             >
                             <div
-                                class="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary"
+                                class="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary dark:bg-signal/10 dark:text-signal"
                             >
                                 <CheckCheck class="size-4" />
                             </div>
@@ -532,9 +538,9 @@ onBeforeUnmount(() => {
                 </div>
 
                 <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
-                    <Card class="h-fit">
+                    <Card class="h-fit control-panel-card">
                         <CardHeader>
-                            <CardTitle class="font-display"
+                            <CardTitle class="font-display font-semibold uppercase tracking-wide"
                                 >Log Check-In</CardTitle
                             >
                         </CardHeader>
@@ -551,7 +557,7 @@ onBeforeUnmount(() => {
                                     v-model="searchQuery"
                                     placeholder="Search callsign or name…"
                                     autocomplete="off"
-                                    class="h-10 font-mono text-base uppercase bg-[oklch(0.14_0.01_264)]"
+                                    class="h-10 font-mono text-base uppercase dark:bg-[oklch(0.14_0.01_264)]"
                                     @input="onSearch"
                                     @focus="onFocus"
                                     @blur="onBlur"
@@ -673,7 +679,7 @@ onBeforeUnmount(() => {
                                             id="quick-callsign"
                                             v-model="quickForm.callsign"
                                             disabled
-                                            class="h-9 font-mono uppercase bg-[oklch(0.14_0.01_264)]"
+                                            class="h-9 font-mono uppercase dark:bg-[oklch(0.14_0.01_264)]"
                                         />
                                     </div>
                                     <div>
@@ -686,7 +692,7 @@ onBeforeUnmount(() => {
                                         <Input
                                             id="quick-name"
                                             v-model="quickForm.name"
-                                            class="h-9 bg-[oklch(0.14_0.01_264)]"
+                                            class="h-9 dark:bg-[oklch(0.14_0.01_264)]"
                                         />
                                     </div>
                                     <div>
@@ -699,7 +705,7 @@ onBeforeUnmount(() => {
                                         <Input
                                             id="quick-location"
                                             v-model="quickForm.location"
-                                            class="h-9 bg-[oklch(0.14_0.01_264)]"
+                                            class="h-9 dark:bg-[oklch(0.14_0.01_264)]"
                                         />
                                     </div>
                                     <div>
@@ -714,7 +720,7 @@ onBeforeUnmount(() => {
                                             v-model="
                                                 quickForm.group_affiliation
                                             "
-                                            class="h-9 bg-[oklch(0.14_0.01_264)]"
+                                            class="h-9 dark:bg-[oklch(0.14_0.01_264)]"
                                         />
                                     </div>
                                     <div class="flex flex-wrap gap-2 pt-1">
@@ -761,11 +767,11 @@ onBeforeUnmount(() => {
                         </CardContent>
                     </Card>
 
-                    <Card>
+                    <Card class="control-panel-card">
                         <CardHeader
                             class="flex-row items-center justify-between space-y-0"
                         >
-                            <CardTitle class="font-display">
+                            <CardTitle class="font-display font-semibold uppercase tracking-wide">
                                 Session Log
                                 <span
                                     class="ml-2 text-sm font-normal text-muted-foreground"

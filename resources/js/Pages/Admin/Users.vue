@@ -37,7 +37,7 @@ const badgeFor = (status) => statusBadge[status] ?? statusBadge.pending;
     <AuthenticatedLayout>
         <div class="py-12">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <h2 class="font-display text-2xl font-bold uppercase tracking-widest text-white">User Management</h2>
+                <h2 class="font-display text-2xl font-bold uppercase tracking-widest text-ink dark:text-white">User Management</h2>
                 <div class="mt-6 overflow-hidden rounded-xl border border-border bg-card shadow-sm">
                     <Table>
                         <TableHeader>

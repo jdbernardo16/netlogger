@@ -1,25 +1,34 @@
 <script setup>
-import GuestLayout from '@/Layouts/GuestLayout.vue';
-import InputError from '@/Components/InputError.vue';
-import InputLabel from '@/Components/InputLabel.vue';
-import { Button } from '@/Components/ui/button';
-import { Input } from '@/Components/ui/input';
-import { UserPlus, User, Radio, MapPin, Users, Mail, KeyRound, Lock } from '@lucide/vue';
-import { Head, Link, useForm } from '@inertiajs/vue3';
+import GuestLayout from "@/Layouts/GuestLayout.vue";
+import InputError from "@/Components/InputError.vue";
+import InputLabel from "@/Components/InputLabel.vue";
+import { Button } from "@/Components/ui/button";
+import { Input } from "@/Components/ui/input";
+import {
+    UserPlus,
+    User,
+    Radio,
+    MapPin,
+    Users,
+    Mail,
+    KeyRound,
+    Lock,
+} from "@lucide/vue";
+import { Head, Link, useForm } from "@inertiajs/vue3";
 
 const form = useForm({
-    name: '',
-    callsign: '',
-    location: '',
-    group_affiliation: '',
-    email: '',
-    password: '',
-    password_confirmation: '',
+    name: "",
+    callsign: "",
+    location: "",
+    group_affiliation: "",
+    email: "",
+    password: "",
+    password_confirmation: "",
 });
 
 const submit = () => {
-    form.post(route('register'), {
-        onFinish: () => form.reset('password', 'password_confirmation'),
+    form.post(route("register"), {
+        onFinish: () => form.reset("password", "password_confirmation"),
     });
 };
 </script>
@@ -29,7 +38,9 @@ const submit = () => {
         <Head title="Register" />
 
         <!-- Page heading -->
-        <h1 class="mb-6 text-center font-display text-2xl font-semibold uppercase tracking-widest text-white">
+        <h1
+            class="mb-6 text-center font-display text-2xl font-semibold uppercase tracking-widest text-white"
+        >
             New Station Registration
         </h1>
 
@@ -40,7 +51,7 @@ const submit = () => {
                     for="name"
                     value="Operator Name"
                     class="font-mono text-xs uppercase tracking-wider"
-                    style="color: var(--readout-text);"
+                    style="color: var(--readout-text)"
                 />
 
                 <div class="relative mt-1">
@@ -50,7 +61,7 @@ const submit = () => {
                     <Input
                         id="name"
                         type="text"
-                        class="block w-full bg-[oklch(0.14_0.01_264)] pl-9"
+                        class="block w-full dark:bg-[oklch(0.14_0.01_264)] pl-9"
                         v-model="form.name"
                         required
                         autocomplete="name"
@@ -67,7 +78,7 @@ const submit = () => {
                     for="callsign"
                     value="Callsign"
                     class="font-mono text-xs uppercase tracking-wider"
-                    style="color: var(--readout-text);"
+                    style="color: var(--readout-text)"
                 />
 
                 <div class="relative mt-1">
@@ -77,7 +88,7 @@ const submit = () => {
                     <Input
                         id="callsign"
                         type="text"
-                        class="block w-full bg-[oklch(0.14_0.01_264)] pl-9 uppercase"
+                        class="block w-full dark:bg-[oklch(0.14_0.01_264)] pl-9 uppercase"
                         v-model="form.callsign"
                         required
                         autofocus
@@ -95,7 +106,7 @@ const submit = () => {
                     for="location"
                     value="QTH / Location"
                     class="font-mono text-xs uppercase tracking-wider"
-                    style="color: var(--readout-text);"
+                    style="color: var(--readout-text)"
                 />
 
                 <div class="relative mt-1">
@@ -105,7 +116,7 @@ const submit = () => {
                     <Input
                         id="location"
                         type="text"
-                        class="block w-full bg-[oklch(0.14_0.01_264)] pl-9 uppercase"
+                        class="block w-full dark:bg-[oklch(0.14_0.01_264)] pl-9 uppercase"
                         v-model="form.location"
                         required
                         autocomplete="location"
@@ -122,7 +133,7 @@ const submit = () => {
                     for="group_affiliation"
                     value="Net / Group"
                     class="font-mono text-xs uppercase tracking-wider"
-                    style="color: var(--readout-text);"
+                    style="color: var(--readout-text)"
                 />
 
                 <div class="relative mt-1">
@@ -132,14 +143,17 @@ const submit = () => {
                     <Input
                         id="group_affiliation"
                         type="text"
-                        class="block w-full bg-[oklch(0.14_0.01_264)] pl-9 uppercase"
+                        class="block w-full dark:bg-[oklch(0.14_0.01_264)] pl-9 uppercase"
                         v-model="form.group_affiliation"
                         placeholder="DX3ARS"
                         autocomplete="group_affiliation"
                     />
                 </div>
 
-                <InputError class="mt-2" :message="form.errors.group_affiliation" />
+                <InputError
+                    class="mt-2"
+                    :message="form.errors.group_affiliation"
+                />
             </div>
 
             <!-- Email -->
@@ -148,7 +162,7 @@ const submit = () => {
                     for="email"
                     value="Email"
                     class="font-mono text-xs uppercase tracking-wider"
-                    style="color: var(--readout-text);"
+                    style="color: var(--readout-text)"
                 />
 
                 <div class="relative mt-1">
@@ -158,7 +172,7 @@ const submit = () => {
                     <Input
                         id="email"
                         type="email"
-                        class="block w-full bg-[oklch(0.14_0.01_264)] pl-9"
+                        class="block w-full dark:bg-[oklch(0.14_0.01_264)] pl-9"
                         v-model="form.email"
                         required
                         autocomplete="username"
@@ -175,7 +189,7 @@ const submit = () => {
                     for="password"
                     value="Passcode"
                     class="font-mono text-xs uppercase tracking-wider"
-                    style="color: var(--readout-text);"
+                    style="color: var(--readout-text)"
                 />
 
                 <div class="relative mt-1">
@@ -185,7 +199,7 @@ const submit = () => {
                     <Input
                         id="password"
                         type="password"
-                        class="block w-full bg-[oklch(0.14_0.01_264)] pl-9"
+                        class="block w-full dark:bg-[oklch(0.14_0.01_264)] pl-9"
                         v-model="form.password"
                         required
                         autocomplete="new-password"
@@ -202,7 +216,7 @@ const submit = () => {
                     for="password_confirmation"
                     value="Confirm Passcode"
                     class="font-mono text-xs uppercase tracking-wider"
-                    style="color: var(--readout-text);"
+                    style="color: var(--readout-text)"
                 />
 
                 <div class="relative mt-1">
@@ -212,7 +226,7 @@ const submit = () => {
                     <Input
                         id="password_confirmation"
                         type="password"
-                        class="block w-full bg-[oklch(0.14_0.01_264)] pl-9"
+                        class="block w-full dark:bg-[oklch(0.14_0.01_264)] pl-9"
                         v-model="form.password_confirmation"
                         required
                         autocomplete="new-password"
@@ -230,7 +244,7 @@ const submit = () => {
             <div class="mt-4 flex items-center justify-end">
                 <Link
                     :href="route('login')"
-                    class="rounded-md text-sm text-muted-foreground underline hover:text-foreground focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2"
+                    class="rounded-md text-sm text-muted-foreground underline hover:text-white focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2"
                 >
                     Already licensed?
                 </Link>
@@ -241,15 +255,13 @@ const submit = () => {
                 <Button
                     type="submit"
                     class="w-full ptt-button bg-signal font-display text-sm font-medium uppercase tracking-wide text-ink hover:bg-signal/80"
-                    :class="[
-                        form.processing
-                            ? 'animate-pulse'
-                            : '',
-                    ]"
+                    :class="[form.processing ? 'animate-pulse' : '']"
                     :disabled="form.processing"
                 >
                     <UserPlus class="size-4" />
-                    {{ form.processing ? 'Transmitting...' : 'Request License' }}
+                    {{
+                        form.processing ? "Transmitting..." : "Request License"
+                    }}
                 </Button>
             </div>
         </form>

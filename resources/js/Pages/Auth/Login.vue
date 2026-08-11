@@ -1,12 +1,12 @@
 <script setup>
-import GuestLayout from '@/Layouts/GuestLayout.vue';
-import InputError from '@/Components/InputError.vue';
-import InputLabel from '@/Components/InputLabel.vue';
-import { Button } from '@/Components/ui/button';
-import { Checkbox } from '@/Components/ui/checkbox';
-import { Input } from '@/Components/ui/input';
-import { LogIn, Radio, KeyRound } from '@lucide/vue';
-import { Head, Link, useForm } from '@inertiajs/vue3';
+import GuestLayout from "@/Layouts/GuestLayout.vue";
+import InputError from "@/Components/InputError.vue";
+import InputLabel from "@/Components/InputLabel.vue";
+import { Button } from "@/Components/ui/button";
+import { Checkbox } from "@/Components/ui/checkbox";
+import { Input } from "@/Components/ui/input";
+import { LogIn, Radio, KeyRound } from "@lucide/vue";
+import { Head, Link, useForm } from "@inertiajs/vue3";
 
 defineProps({
     canResetPassword: {
@@ -18,14 +18,14 @@ defineProps({
 });
 
 const form = useForm({
-    email: '',
-    password: '',
+    email: "",
+    password: "",
     remember: false,
 });
 
 const submit = () => {
-    form.post(route('login'), {
-        onFinish: () => form.reset('password'),
+    form.post(route("login"), {
+        onFinish: () => form.reset("password"),
     });
 };
 </script>
@@ -40,7 +40,9 @@ const submit = () => {
         </div>
 
         <!-- Page heading -->
-        <h1 class="mb-6 text-center font-display text-2xl font-semibold uppercase tracking-widest text-white">
+        <h1
+            class="mb-6 text-center font-display text-2xl font-semibold uppercase tracking-widest text-white"
+        >
             Net Control Access
         </h1>
 
@@ -51,7 +53,7 @@ const submit = () => {
                     for="email"
                     value="Callsign / Email"
                     class="font-mono text-xs uppercase tracking-wider"
-                    style="color: var(--readout-text);"
+                    style="color: var(--readout-text)"
                 />
 
                 <div class="relative mt-1">
@@ -61,7 +63,7 @@ const submit = () => {
                     <Input
                         id="email"
                         type="email"
-                        class="block w-full bg-[oklch(0.14_0.01_264)] pl-9"
+                        class="block w-full dark:bg-[oklch(0.14_0.01_264)] pl-9"
                         v-model="form.email"
                         required
                         autofocus
@@ -79,7 +81,7 @@ const submit = () => {
                     for="password"
                     value="Passcode"
                     class="font-mono text-xs uppercase tracking-wider"
-                    style="color: var(--readout-text);"
+                    style="color: var(--readout-text)"
                 />
 
                 <div class="relative mt-1">
@@ -89,7 +91,7 @@ const submit = () => {
                     <Input
                         id="password"
                         type="password"
-                        class="block w-full bg-[oklch(0.14_0.01_264)] pl-9"
+                        class="block w-full dark:bg-[oklch(0.14_0.01_264)] pl-9"
                         v-model="form.password"
                         required
                         autocomplete="current-password"
@@ -104,7 +106,9 @@ const submit = () => {
             <div class="mt-4 block">
                 <label class="flex items-center gap-2">
                     <Checkbox v-model="form.remember" />
-                    <span class="text-sm text-muted-foreground">Keep session active</span>
+                    <span class="text-sm text-muted-foreground"
+                        >Keep session active</span
+                    >
                 </label>
             </div>
 
@@ -113,7 +117,7 @@ const submit = () => {
                 <Link
                     v-if="canResetPassword"
                     :href="route('password.request')"
-                    class="rounded-md text-sm text-muted-foreground underline hover:text-foreground focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2"
+                    class="rounded-md text-sm text-muted-foreground hover:text-white underline focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2"
                 >
                     Forgot passcode?
                 </Link>
@@ -124,23 +128,25 @@ const submit = () => {
                 <Button
                     type="submit"
                     class="w-full ptt-button bg-signal font-display text-sm font-medium uppercase tracking-wide text-ink hover:bg-signal/80"
-                    :class="[
-                        form.processing
-                            ? 'animate-pulse'
-                            : '',
-                    ]"
+                    :class="[form.processing ? 'animate-pulse' : '']"
                     :disabled="form.processing"
                 >
                     <LogIn class="size-4" />
-                    {{ form.processing ? 'Transmitting...' : 'Press to Transmit' }}
+                    {{
+                        form.processing
+                            ? "Transmitting..."
+                            : "Press to Transmit"
+                    }}
                 </Button>
             </div>
         </form>
 
         <!-- Register link -->
-        <p class="mt-6 border-t border-border pt-4 text-center text-sm text-muted-foreground">
+        <p
+            class="mt-6 border-t border-border pt-4 text-center text-sm text-muted-foreground"
+        >
             Not licensed?
-                <Link
+            <Link
                 :href="route('register')"
                 class="rounded-md font-semibold text-signal underline hover:text-signal/80 focus:outline-none focus:ring-2 focus:ring-signal focus:ring-offset-2"
             >

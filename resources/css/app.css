@@ -239,13 +239,91 @@
   box-shadow: inset 0 2px 4px oklch(0.12 0.01 264 / 0.3);
 }
 
+/* ── Signal Wave Animation ── */
+@keyframes signal-wave {
+  0%, 100% {
+    transform: scaleY(0.3);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.signal-wave-bar {
+  animation: signal-wave 1.2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* ── Transmit Pulse ── */
+@keyframes transmit-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 oklch(0.82 0.17 79 / 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px oklch(0.82 0.17 79 / 0);
+  }
+}
+
+.transmit-pulse {
+  animation: transmit-pulse 2s ease-in-out infinite;
+}
+
+/* ── Frequency Scan Line ── */
+@keyframes scan-line {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.scan-line {
+  position: relative;
+  overflow: hidden;
+}
+
+.scan-line::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, oklch(0.82 0.17 79 / 0.6), transparent);
+  animation: scan-line 3s linear infinite;
+}
+
+/* ── Control Panel Card ── */
+.control-panel-card {
+  background-color: oklch(1 0 0);
+  border: 1px solid oklch(0.922 0 0);
+  box-shadow: inset 0 1px 2px oklch(0.97 0 0);
+}
+
+.dark .control-panel-card {
+  background-color: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  box-shadow: inset 0 1px 2px var(--panel-inset);
+}
+
 /* ── Reduced Motion ── */
 @media (prefers-reduced-motion: reduce) {
-  .signal-bar {
+  .signal-bar,
+  .signal-wave-bar {
     animation: none;
     transform: scaleY(1);
   }
   .control-panel-bg {
     background-image: none;
+  }
+  .transmit-pulse {
+    animation: none;
+  }
+  .scan-line::after {
+    animation: none;
+    display: none;
   }
 }

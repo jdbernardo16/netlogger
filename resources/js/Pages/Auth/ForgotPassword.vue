@@ -60,7 +60,7 @@ const submit = () => {
                     <Input
                         id="email"
                         type="email"
-                        class="block w-full bg-[oklch(0.14_0.01_264)] pl-9"
+                        class="block w-full dark:bg-[oklch(0.14_0.01_264)] pl-9"
                         v-model="form.email"
                         required
                         autofocus

@@ -48,7 +48,7 @@ const submit = () => {
                     <Input
                         id="password"
                         type="password"
-                        class="block w-full bg-[oklch(0.14_0.01_264)] pl-9"
+                        class="block w-full dark:bg-[oklch(0.14_0.01_264)] pl-9"
                         v-model="form.password"
                         required
                         autocomplete="current-password"

@@ -57,7 +57,7 @@ const submit = () => {
                     <Input
                         id="email"
                         type="email"
-                        class="block w-full bg-[oklch(0.14_0.01_264)] pl-9"
+                        class="block w-full dark:bg-[oklch(0.14_0.01_264)] pl-9"
                         v-model="form.email"
                         required
                         autofocus
@@ -84,7 +84,7 @@ const submit = () => {
                     <Input
                         id="password"
                         type="password"
-                        class="block w-full bg-[oklch(0.14_0.01_264)] pl-9"
+                        class="block w-full dark:bg-[oklch(0.14_0.01_264)] pl-9"
                         v-model="form.password"
                         required
                         autocomplete="new-password"
@@ -110,7 +110,7 @@ const submit = () => {
                     <Input
                         id="password_confirmation"
                         type="password"
-                        class="block w-full bg-[oklch(0.14_0.01_264)] pl-9"
+                        class="block w-full dark:bg-[oklch(0.14_0.01_264)] pl-9"
                         v-model="form.password_confirmation"
                         required
                         autocomplete="new-password"

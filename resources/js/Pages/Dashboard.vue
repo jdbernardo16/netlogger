@@ -21,6 +21,7 @@ import {
     TableHeader,
     TableRow,
 } from '@/Components/ui/table';
+import SignalMeter from '@/Components/SignalMeter.vue';
 import { Link, useForm, usePage } from '@inertiajs/vue3';
 import { ChevronRight, Radio } from '@lucide/vue';
 import { ref } from 'vue';
@@ -55,9 +56,12 @@ const submit = () => {
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div class="flex flex-wrap items-center justify-between gap-4">
                     <div>
-                        <h2 class="font-display text-2xl font-bold uppercase tracking-widest text-white">
-                            Netcall Sessions
-                        </h2>
+                        <div class="flex items-center gap-3">
+                            <h2 class="font-display text-2xl font-bold uppercase tracking-widest text-ink dark:text-white">
+                                Netcall Sessions
+                            </h2>
+                            <SignalMeter v-if="sessions.some(s => s.is_live)" />
+                        </div>
                         <p class="mt-1 text-sm text-muted-foreground">
                             Live and past netcall sessions.
                         </p>
@@ -177,7 +181,7 @@ const submit = () => {
                             v-model="form.name"
                             type="text"
                             required
-                            class="bg-[oklch(0.14_0.01_264)]"
+                            class="dark:bg-[oklch(0.14_0.01_264)]"
                         />
                     </div>
                     <div class="space-y-1.5">
@@ -186,7 +190,7 @@ const submit = () => {
                             id="session-frequency"
                             v-model="form.frequency"
                             type="text"
-                            class="bg-[oklch(0.14_0.01_264)]"
+                            class="dark:bg-[oklch(0.14_0.01_264)]"
                         />
                     </div>
                     <div class="grid grid-cols-2 gap-3">
@@ -199,7 +203,7 @@ const submit = () => {
                                 v-model="form.controller_callsign"
                                 type="text"
                                 required
-                                class="font-mono uppercase bg-[oklch(0.14_0.01_264)]"
+                                class="font-mono uppercase dark:bg-[oklch(0.14_0.01_264)]"
                             />
                         </div>
                         <div class="space-y-1.5">
@@ -211,7 +215,7 @@ const submit = () => {
                                 v-model="form.controller_name"
                                 type="text"
                                 required
-                                class="bg-[oklch(0.14_0.01_264)]"
+                                class="dark:bg-[oklch(0.14_0.01_264)]"
                             />
                         </div>
                     </div>
@@ -221,7 +225,7 @@ const submit = () => {
                             id="session-notes"
                             v-model="form.notes"
                             rows="3"
-                            class="dark:bg-input/30 border-input focus-visible:border-ring focus-visible:ring-ring/50 min-h-20 w-full rounded-lg border bg-[oklch(0.14_0.01_264)] px-2.5 py-2 text-sm outline-none transition-colors placeholder:text-muted-foreground focus-visible:ring-3"
+                            class="border-input focus-visible:border-ring focus-visible:ring-ring/50 min-h-20 w-full rounded-lg border dark:bg-[oklch(0.14_0.01_264)] px-2.5 py-2 text-sm outline-none transition-colors placeholder:text-muted-foreground focus-visible:ring-3"
                         ></textarea>
                     </div>
                     <DialogFooter>
