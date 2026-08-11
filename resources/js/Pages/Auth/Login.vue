@@ -96,5 +96,15 @@ const submit = () => {
                 </PrimaryButton>
             </div>
         </form>
+
+        <p class="mt-6 border-t border-gray-200 pt-4 text-center text-sm text-gray-600 dark:border-gray-700 dark:text-gray-400">
+            Not a member yet?
+            <Link
+                :href="route('register')"
+                class="rounded-md font-semibold text-brand underline hover:text-brand/80 focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2"
+            >
+                Register your callsign
+            </Link>
+        </p>
     </GuestLayout>
 </template>
