@@ -13,7 +13,7 @@ return new class extends Migration
             $table->string('name')->default('DX3ARS NET');
             $table->string('frequency')->nullable()->default('145.620');
             $table->text('notes')->nullable();
-            $table->timestamp('started_at')->useCurrent();
+            $table->timestamp('started_at')->nullable();
             $table->timestamp('ended_at')->nullable();
             $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamps();

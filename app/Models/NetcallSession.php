@@ -30,6 +30,15 @@ class NetcallSession extends Model
         ];
     }
 
+    protected static function booted(): void
+    {
+        static::creating(function (NetcallSession $session) {
+            if ($session->started_at === null) {
+                $session->started_at = now();
+            }
+        });
+    }
+
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
