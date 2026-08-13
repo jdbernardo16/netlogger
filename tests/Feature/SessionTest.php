@@ -2,6 +2,31 @@
 
 use App\Models\NetcallSession;
 use App\Models\User;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
+
+test('session started_at is stored in the app timezone, not UTC', function () {
+    Carbon::setTestNow('2026-08-13 16:48:00');
+    $user = User::factory()->create(['status' => User::STATUS_APPROVED]);
+
+    $this->actingAs($user)->post('/sessions', [
+        'name' => 'DX3ARS NET',
+        'controller_callsign' => 'DX3ARS',
+    ]);
+
+    $session = NetcallSession::first();
+    expect($session->fresh()->started_at->format('Y-m-d H:i:s'))->toBe('2026-08-13 16:48:00');
+    expect(DB::table('netcall_sessions')->value('started_at'))->toBe('2026-08-13 16:48:00');
+});
+
+test('session factory stores started_at in the app timezone, not UTC', function () {
+    Carbon::setTestNow('2026-08-13 16:48:00');
+
+    $session = NetcallSession::factory()->create();
+
+    expect($session->fresh()->started_at->format('Y-m-d H:i:s'))->toBe('2026-08-13 16:48:00');
+    expect(DB::table('netcall_sessions')->value('started_at'))->toBe('2026-08-13 16:48:00');
+});
 
 test('approved user can create a session', function () {
     $user = User::factory()->create(['status' => User::STATUS_APPROVED]);
